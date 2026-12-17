@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en" data-root="/issie/">
+<head>
+    <meta charset="UTF-8">
+    <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Tom Clarke and the ISSIE contributors, Imperial College London" name="author">
+    <!--
+      Opengraph properties (https://ogp.me/). og:url and og:image have to be
+      absolute - a relative one is ignored, which is why a link to this site used
+      to preview as a blank card. The origin is therefore written out here rather
+      than taken from the site-relative root substitution.
+      The description and og:description tags come from each page's
+      "description:" front matter, by way of the meta-tags substitution below.
+      Do not name a substitution inside a comment: it is replaced there too, and
+      the resulting tags are then inert inside the comment.
+    -->
+    <meta property="og:site_name" content="Issie">
+    <meta property="og:title" content="Driving Issie from outside it
+" />
+    <meta property="og:url" content="https://tomcl.github.io/issie/dev/drivingTheApp.html">
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://tomcl.github.io/issie/img/homePage/catalogue.png">
+    <meta property="og:image:alt" content="An ISSIE schematic beside the component Catalogue">
+    <!-- Twitter cards (https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/summary-card-with-large-image) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Driving Issie from outside it
+">
+    <meta name="twitter:image" content="https://tomcl.github.io/issie/img/homePage/catalogue.png">
+    <link rel="canonical" href="https://tomcl.github.io/issie/dev/drivingTheApp.html">
+    
+    <title>Driving Issie from outside it
+ | Issie</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="/issie/img/favicon.ico" rel="icon" sizes="32x32" type="image/x-icon"/>
+    <script type="application/javascript" src="/issie/content/fsdocs-theme-set-dark.js"></script>
+    <script type="application/javascript" src="/issie/content/fsdocs-details-set-expanded.js"></script>
+    <link href="/issie/content/fsdocs-default.css" rel="stylesheet" type="text/css"/>
+    <link href="/issie/content/fsdocs-theme.css" rel="stylesheet" type="text/css"/>
+    
+    
+</head>
+<body class="content">
+<header>
+    <div class="start">
+        <div id="menu-toggle">
+            <iconify-icon class="icon closed" height="22" icon="eva:menu-fill" width="22"></iconify-icon>
+            <iconify-icon class="icon open" height="22" icon="mi:close" width="22"></iconify-icon>
+            <input type="checkbox" name="mobile-menu" />
+            <ul class="menu">
+                <li class="nav-header">Links</li>
+                <li class="license-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/blob/master/LICENSE.md">License</a>
+                </li>
+                <li class="release-notes-menu-item builtin-menu-item nav-item"><a class="nav-link"
+                                        href="https://github.com/tomcl/issie/releases/">Release
+                    Notes</a></li>
+                <li class="repository-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/">Source
+                    Repository</a></li>
+                <li class="nav-header ">
+  Documentation
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/features.html">
+    Features
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/gettingStarted.html">
+    Getting Started
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/userGuide.html">
+    User Tutorial
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/coolFeatures.html">
+    Schematic Editor Features
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/verilogComp.html">
+    Verilog Components
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/verilogGenerate.html">
+    Verilog Output
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/parameterSystem.html">
+    Parameter System
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/reports.html">
+    Technical Reports
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/issiestick.html">
+    ISSIE-Stick FPGA hardware
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/about.html">
+    About Issie
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/contact.html">
+    Contacts
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/Updating the documentation.html">
+    Updating This Documentation
+  </a>
+</li>             
+<li class="nav-header active">
+  Other
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/mutableState.html">
+    Global mutable state: policy and cleanup list
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/BUILD_OPTIMIZATION.html">
+    Build Speed and Fable Caching
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sheetDescriptionDsl.html">
+    Making sheets from a program
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/repoReview.html">
+    Review of the documentation and code
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/openIssues.html">
+    Known rough edges
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sidecarInvariants.html">
+    Invariants of the .NET simulator and its protocol
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/ramOverTheWire.html">
+    Reading a RAM from either simulator
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/ramRepresentation.html">
+    How a RAM is represented in the fast simulator
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/inspectingTheCanvas.html">
+    Inspecting the draw block from outside the app
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/verilogTesting.html">
+    Testing the Verilog subsystem
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/stepSimOnDotnet.html">
+    Run the step simulator under .NET
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/wireRouting.html">
+    How a wire gets its shape
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/simulatorStructure.html">
+    How the simulator is put together
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sidecarSimulation.html">
+    Simulation and waveform generation in a .NET sidecar
+
+  </a>
+</li>             
+<li class="nav-item active">
+  <a class="nav-link" href="/issie/dev/drivingTheApp.html">
+    Driving Issie from outside it
+
+  </a>
+</li>             
+<li class="nav-header ">
+  Blog Updates
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2025-04-09-five-years.html">
+    Five years of Issie
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2026-09-10-Issie-v6-0-9.html">
+    Issie v6.0.x
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2025-04-04-Issie-v5-9-3.html">
+    ISSIE v5.9.3
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2024-09-25-Issie-v5-2-0.html">
+    ISSIE v5.2.0
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-12-25-Issie-v3-0-9.html">
+    ISSIE v3.0.9  - Happy Christmas!
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-09-20-Issie-v3-0-1.html">
+    ISSIE v3.0.1
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-05-04-Issie-v3-0-0.html">
+    ISSIE v3.0.0
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2021-07-04-Issie-v2-1-0.html">
+    ISSIE v2.1.0
+  </a>
+</li>
+                <li class="nav-header">
+  API Reference
+</li>             
+<li class="nav-item">
+  <a class="nav-link" href="/issie/reference/index.html">
+    All Namespaces
+  </a>
+</li>
+            </ul>
+        </div>
+        <a href="/issie/">
+            <!-- The chip mark, matching the application splash screen. Written out rather
+                 than left to the FsDocsLogoSource project property, which fsdocs did not
+                 apply to content pages even once its own log reported the new value. -->
+            <img alt="Issie logo" src="/issie/img/issie-chip.svg" width="36" height="30">
+            <strong>Issie</strong>
+        </a>
+    </div>
+    <div class="end">
+        <a href="https://github.com/tomcl/issie/" target="_blank">
+            <iconify-icon icon="uil:github" width="26" height="26"></iconify-icon>
+        </a>
+        <iconify-icon id="search-btn" icon="carbon:search" class="search" width="24" height="24"></iconify-icon>
+        <fsdocs-theme-toggle></fsdocs-theme-toggle>
+    </div>
+</header>
+<aside id="fsdocs-main-menu">
+    <ul class="menu">
+        <li class="nav-header">Links</li>
+        <li class="license-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/blob/master/LICENSE.md">License</a>
+        </li>
+        <li class="release-notes-menu-item builtin-menu-item nav-item"><a class="nav-link"
+                                href="https://github.com/tomcl/issie/releases/">Release
+            Notes</a></li>
+        <li class="repository-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/">Source
+            Repository</a></li>
+        <li class="repository-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/wiki">Developers Wiki
+                </a></li>
+    
+        <li class="nav-header ">
+  Documentation
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/features.html">
+    Features
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/gettingStarted.html">
+    Getting Started
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/userGuide.html">
+    User Tutorial
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/coolFeatures.html">
+    Schematic Editor Features
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/verilogComp.html">
+    Verilog Components
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/verilogGenerate.html">
+    Verilog Output
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/parameterSystem.html">
+    Parameter System
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/reports.html">
+    Technical Reports
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/issiestick.html">
+    ISSIE-Stick FPGA hardware
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/about.html">
+    About Issie
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/contact.html">
+    Contacts
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/Updating the documentation.html">
+    Updating This Documentation
+  </a>
+</li>             
+<li class="nav-header active">
+  Other
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/mutableState.html">
+    Global mutable state: policy and cleanup list
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/BUILD_OPTIMIZATION.html">
+    Build Speed and Fable Caching
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sheetDescriptionDsl.html">
+    Making sheets from a program
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/repoReview.html">
+    Review of the documentation and code
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/openIssues.html">
+    Known rough edges
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sidecarInvariants.html">
+    Invariants of the .NET simulator and its protocol
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/ramOverTheWire.html">
+    Reading a RAM from either simulator
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/ramRepresentation.html">
+    How a RAM is represented in the fast simulator
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/inspectingTheCanvas.html">
+    Inspecting the draw block from outside the app
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/verilogTesting.html">
+    Testing the Verilog subsystem
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/stepSimOnDotnet.html">
+    Run the step simulator under .NET
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/wireRouting.html">
+    How a wire gets its shape
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/simulatorStructure.html">
+    How the simulator is put together
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sidecarSimulation.html">
+    Simulation and waveform generation in a .NET sidecar
+
+  </a>
+</li>             
+<li class="nav-item active">
+  <a class="nav-link" href="/issie/dev/drivingTheApp.html">
+    Driving Issie from outside it
+
+  </a>
+</li>             
+<li class="nav-header ">
+  Blog Updates
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2025-04-09-five-years.html">
+    Five years of Issie
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2026-09-10-Issie-v6-0-9.html">
+    Issie v6.0.x
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2025-04-04-Issie-v5-9-3.html">
+    ISSIE v5.9.3
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2024-09-25-Issie-v5-2-0.html">
+    ISSIE v5.2.0
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-12-25-Issie-v3-0-9.html">
+    ISSIE v3.0.9  - Happy Christmas!
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-09-20-Issie-v3-0-1.html">
+    ISSIE v3.0.1
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-05-04-Issie-v3-0-0.html">
+    ISSIE v3.0.0
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2021-07-04-Issie-v2-1-0.html">
+    ISSIE v2.1.0
+  </a>
+</li>
+        <li class="nav-header">
+  API Reference
+</li>             
+<li class="nav-item">
+  <a class="nav-link" href="/issie/reference/index.html">
+    All Namespaces
+  </a>
+</li>
+    </ul>
+</aside>
+<main>
+    <div id="content">
+        <h1><a name="Driving-Issie-from-outside-it" class="anchor" href="#Driving-Issie-from-outside-it">Driving Issie from outside it</a></h1>
+<p><code>scripts/inspect-canvas.js</code> reads what the draw block is showing. This is the other half: sending
+Issie messages, asking what state it is in, and knowing when it has finished responding.</p>
+<table class="pre"><tr><td class="snippet"><pre class="fssnip"><code lang="bash">node scripts/drive.js state                 # what the app currently is, as JSON
+node scripts/drive.js refs                  # what is holding a simulation, and heap use
+node scripts/drive.js waves                 # what the waveform viewer shows, holds and awaits
+node scripts/drive.js wait &lt;expr&gt; [secs]    # block until a condition of the app holds
+node scripts/drive.js commands              # the commands send accepts
+node scripts/drive.js send &lt;name&gt; [arg]     # send one, and wait for the render it causes
+node scripts/drive.js script &lt;file.txt&gt;     # a command per line, each awaiting its render
+</code></pre></td></tr></table>
+<p>Issie must be running a <strong>debug build</strong> — <code>npm run app -- -d</code>, or <code>npm run dev</code>, since the harness
+is published only when <code>JSHelpers.debugLevel &gt; 0</code>. It can start simulations and open projects,
+which is not something a shipped build should offer a page.</p>
+<h2><a name="Why-it-exists" class="anchor" href="#Why-it-exists">Why it exists</a></h2>
+<p>The alternative is synthesising DOM events and reading rendered text back, and that fails in three
+ways that cost real time:</p>
+<ul>
+<li>
+<strong>Waiting.</strong> With nothing to wait <em>on</em>, every step becomes a guessed <code>sleep</code>. Too short and it
+races; too long and a five-step sequence takes a minute.
+</li>
+<li>
+<strong>Clicking.</strong> A click has to find the right element, and "the element whose text is X" is wrong
+often enough to matter — a tab that needs the event on its <code>&lt;a&gt;</code> and not its <code>&lt;li&gt;</code>, a menu left
+open over the canvas, a button whose text is <code>See Problems</code> because the design has an error.
+</li>
+<li>
+<strong>Reading.</strong> Text scraped from the DOM can be a frame out of date while looking authoritative.
+This is the one that causes wrong conclusions rather than slow ones.
+</li>
+</ul>
+<h2><a name="What-is-for" class="anchor" href="#What-is-for">What <code>waves</code> is for</a></h2>
+<table class="pre"><tr><td class="snippet"><pre class="fssnip"><code lang="json">{ "open_": true, "startCycle": 0, "shownCycles": 66, "samplingZoom": 1, "cursor": 0,
+  "selected": 8, "detailed": 8, "missing": 0, "drawn": 8, "drawnStart": 0, "stale": 0,
+  "fetchInProgress": false }
+</code></pre></td></tr></table>
+<p>Three separate questions the viewer's bugs live between: what the controls ask for (<code>startCycle</code>,
+<code>shownCycles</code>, <code>samplingZoom</code>), what the cache holds for the waves being drawn (<code>missing</code> is how
+many of them have not got that window), and whether a fetch is on its way to close the gap
+(<code>fetchInProgress</code>). <code>drawn</code> counts the waves with an SVG on screen, which may have been made for
+an older window - that is the deliberate fallback, not a fault.</p>
+<p>At rest, <code>missing</code> is 0 and <code>fetchInProgress</code> is false. <code>missing &gt; 0</code> with no fetch in progress and
+no update running is the fault the stale-waveform banner exists to make visible.</p>
+<p><code>drawnStart</code> is where the first drawn waveform actually starts. Under a fast scroll it runs behind
+<code>startCycle</code> and should be seen to FOLLOW it: a picture that sticks while <code>startCycle</code> moves is data
+arriving and not being drawn.</p>
+<p>Driving it: <code>startWaveSim</code> (the viewer's own Start button - <code>startSimulation</code> is the STEP
+simulator's), then <code>waveSelect &lt;n&gt;</code>, <code>ramSelect &lt;n&gt;</code>, <code>waveView "&lt;start&gt; [shown] [zoom]"</code>,
+<code>waveCursor &lt;n&gt;</code> and <code>waveConfig &lt;lastClock&gt;</code> (the Configure dialog's cycle count, which takes
+effect on the next start).</p>
+<p><code>sidecar.connected</code> says whether a socket is open, which it is once anything has fetched. Nothing
+needs to wait for the sidecar to start any more - the transport does that - so a script can ask for
+data as soon as the viewer is running and simply wait for it to arrive:
+<code>wait "waves.missing === 0" 90</code>.</p>
+<h2><a name="Waiting-for-a-condition-rather-than-for-a-duration" class="anchor" href="#Waiting-for-a-condition-rather-than-for-a-duration">Waiting for a condition rather than for a duration</a></h2>
+<p><code>send</code> waits for the render its message causes, which settles most things. What it does not settle
+is anything that continues afterwards: a build that runs on after the message that started it, a
+fetch answered by another process, a sidecar that is still starting up. For those, <code>wait</code> blocks on
+what is actually being waited for.</p>
+<table class="pre"><tr><td class="snippet"><pre class="fssnip"><code lang="bash">node scripts/drive.js wait "sidecar.connected"
+node scripts/drive.js wait "waves.state === 'Success'"
+node scripts/drive.js wait "waves.missing === 0 &amp;&amp; !waves.fetchInProgress" 300
+</code></pre></td></tr></table>
+<p>The expression is JavaScript with <code>state</code>, <code>waves</code>, <code>refs</code> and <code>sidecar</code> in scope - the four
+reporters - and the optional last argument is a timeout in seconds (60 by default). A wait that
+times out prints what the app actually was, which is the thing worth knowing when a sequence has
+gone wrong. <code>wait</code> works as a line in a script too, so a whole setup runs with no sleeps in it:</p>
+<pre class="fssnip highlighted"><code lang="fsharp"><span class="id">openProject</span> <span class="id">C</span><span class="pn">:</span><span class="o">/</span><span class="id">Users</span><span class="o">/</span><span class="id">me</span><span class="o">/</span><span class="id">Desktop</span><span class="o">/</span><span class="id">myProject</span>
+<span class="id">wait</span> <span class="id">state</span><span class="pn">.</span><span class="id">openSheet</span> <span class="o">===</span> <span class="id">&#39;</span><span class="id">eep1&#39;</span>
+<span class="id">simulateIn</span> <span class="id">sidecar</span>
+<span class="id">rightTab</span> <span class="id">Simulation</span>
+<span class="id">simSubTab</span> <span class="id">WaveSim</span>
+<span class="id">startWaveSim</span>
+<span class="id">wait</span> <span class="id">waves</span><span class="pn">.</span><span class="id">state</span> <span class="o">===</span> <span class="id">&#39;</span><span class="id">Success&#39;</span>
+<span class="id">waveSelect</span> <span class="n">8</span>
+<span class="id">wait</span> <span class="id">sidecar</span><span class="pn">.</span><span class="id">connected</span>
+<span class="id">wait</span> <span class="id">waves</span><span class="pn">.</span><span class="id">missing</span> <span class="o">===</span> <span class="n">0</span>
+</code></pre>
+<p>That sequence takes about two seconds. Written with sleeps long enough to be safe it took thirty,
+and still needed a second <code>startWaveSim</code> when the first one raced the canvas.</p>
+<h2><a name="A-script" class="anchor" href="#A-script">A script</a></h2>
+<p>One <code>&lt;name&gt; [arg]</code> per line; <code>#</code> comments and blank lines ignored. Each line waits for the render
+its message caused before the next is sent, so no sleeps are needed anywhere.</p>
+<pre class="fssnip highlighted"><code lang="fsharp"><span class="id">openProject</span> <span class="id">C</span><span class="pn">:</span>
+<span class="id">openSheet</span> <span class="id">main5</span>
+<span class="id">rightTab</span> <span class="id">Simulation</span>
+<span class="id">simSubTab</span> <span class="id">StepSim</span>
+<span class="id">startSimulation</span>
+</code></pre>
+<h2><a name="What-is-for-1" class="anchor" href="#What-is-for-1">What <code>refs</code> is for</a></h2>
+<table class="pre"><tr><td class="snippet"><pre class="fssnip"><code lang="json">{ "inModel": 120084, "cached": 120084, "truthTable": 0,
+  "waveSimSheets": ["main5"], "usedHeapMB": 450, "heapLimitMB": 4192 }
+</code></pre></td></tr></table>
+<p>A <code>FastSimulation</code> is reachable from several places and only one of them is the model, so "is it
+still in memory" cannot be answered from the model alone. It also cannot reliably be answered from
+the heap: <code>usedJSHeapSize</code> counts typed arrays, does not shrink until a collection runs, and says
+nothing about <em>which</em> reference is keeping something alive. Ending a simulation shows
+<code>inModel</code> and <code>cached</code> drop to 0 immediately, while <code>usedHeapMB</code> stays where it was until the
+next GC — the counts are the truthful signal.</p>
+<p>This was added because finding one retained simulation took a heap snapshot with a retainer path
+and an A/B build. <code>refs</code> answers the same question in one call.</p>
+<h2><a name="Measuring-simulation-speed-and" class="anchor" href="#Measuring-simulation-speed-and">Measuring simulation speed: <code>benchmark</code> and <code>rerun</code></a></h2>
+<table class="pre"><tr><td class="snippet"><pre class="fssnip"><code lang="bash">node scripts/drive.js send benchmark "20 550"   # build the open sheet, then time 20 cycles
+node scripts/drive.js send rerun 20             # time it again, without rebuilding
+</code></pre></td></tr></table>
+<table class="pre"><tr><td class="snippet"><pre class="fssnip"><code lang="json">{ "sheet": "main6", "comps": 480342, "syncComps": 24577, "ordered": 393217,
+  "maxArraySize": 550, "typedArrayMB": 1135.4, "usedHeapMB": 3689,
+  "steps": 20, "medianMs": 1900.2, "compStepPerMs": 5054,
+  "seriesMs": [1909.2, 1767.8, 1707.7, 1558.4, 1900.2, ...] }
+</code></pre></td></tr></table>
+<p>Simulation speed must be measured in the app rather than under .NET
+(<a href="simulatorStructure.html">simulatorStructure.md</a>), and these are how. Four things they are shaped
+around, each of which caused a wrong answer before it was:</p>
+<ul>
+<li>
+<strong>The build is not the run.</strong> On a 480,000-component design the build is ~33s and a run is
+~1.9s, so a profiler wrapped around <code>benchmark</code> profiles the build. Wrap it around <code>rerun</code>,
+which reuses what <code>benchmark</code> built.
+</li>
+<li>
+*<em><code>seriesMs</code> is every repetition, in order.*</em> The median alone cannot show whether the warm-up
+was long enough. A first repetition slower than the rest means the JIT is still tiering up; on a
+small design that is the first 1–2ms and nothing after, and on a large one it is invisible.
+</li>
+<li>
+<strong>The second argument is the step array size</strong>, overriding <code>SimulationView.Constants.maxArraySize</code>.
+It is the only thing that changes the distance between the words a clock cycle touches without
+changing the work, which is what makes "is this design memory-bound?" a question with an answer.
+</li>
+<li>
+<strong>A benchmark retains its simulation</strong> so that <code>rerun</code> can use it, and a heap left near its limit
+slows down everything measured afterwards. <code>endSimulation</code> drops it. Compare only measurements
+taken in comparable heap states, and read <code>usedHeapMB</code> in the reply to know which one you were in.
+</li>
+</ul>
+<p>Run-to-run variance on a laptop with performance and efficiency cores is up to 2x, so repeat, and
+do not believe a single number.</p>
+<h2><a name="Adding-a-command" class="anchor" href="#Adding-a-command">Adding a command</a></h2>
+<p><code>send</code> takes a <strong>name from a fixed table</strong>, not a serialised <code>Msg</code>. A <code>Msg</code> is an F# union carrying
+models, canvases and functions; nothing useful survives a round trip through JSON, and a
+dispatch-anything surface in a debug build is a hazard for the sake of messages nobody wanted to
+send. Add a row to <code>commands</code> in <a href="https://github.com/tomcl/issie/blob/master/src/Renderer/UI/DevHarness.fs"><code>src/Renderer/UI/DevHarness.fs</code></a>
+— that is the intended way to extend it. Each row sends the message the corresponding UI element
+sends, so driving the app from here and driving it by hand cannot diverge.</p>
+<h2><a name="How-the-render-signal-works" class="anchor" href="#How-the-render-signal-works">How the render signal works</a></h2>
+<p><code>Renderer.view'</code> calls <code>DevHarness.recordModel</code> before the view runs and <code>DevHarness.renderDone</code>
+after it. Waiting callbacks are resolved on the <strong>next animation frame</strong> rather than immediately:
+the view returning means React has been given the new elements, not that the DOM holds them, and a
+caller waiting for a render wants the state it then reads to be the state it waited for.</p>
+<p>A command that changes nothing renders nothing, so <code>send</code> bounds its wait rather than hanging, and
+reports <code>(no render within the timeout)</code> if none arrived.</p>
+<h2><a name="A-window-nobody-can-see-does-not-render" class="anchor" href="#A-window-nobody-can-see-does-not-render">A window nobody can see does not render</a></h2>
+<p>Chromium treats a covered window as hidden, and a hidden page runs no <code>requestAnimationFrame</code> —
+which is how Issie renders, since Elmish batches the view into one. A dev window left behind the
+terminal driving it therefore stops rendering altogether: every <code>send</code> reports no render, every
+<code>Input.dispatchMouseEvent</code> takes five seconds to be acknowledged, and a CPU profile of a drag shows
+the renderer idle throughout. Nothing in any of that says "the window was covered"; it reads as the
+app being slow, which is the worst possible answer to give someone measuring why the app is slow.</p>
+<p><code>scripts/start.js</code> turns occlusion tracking off for this reason, so <code>npm run dev</code> renders whether
+or not its window is visible. If you launch Electron yourself, pass the same switches:</p>
+<pre class="fssnip highlighted"><code lang="fsharp"><span class="o">--</span><span class="id">disable</span><span class="o">-</span><span class="id">features</span><span class="o">=</span><span class="id">CalculateNativeWinOcclusion</span> <span class="o">--</span><span class="id">disable</span><span class="o">-</span><span class="id">backgrounding</span><span class="o">-</span><span class="id">occluded</span><span class="o">-</span><span class="id">windows</span>
+<span class="o">--</span><span class="id">disable</span><span class="o">-</span><span class="id">renderer</span><span class="o">-</span><span class="id">backgrounding</span>
+</code></pre>
+<p><code>document.visibilityState</code> is what to check when results stop making sense: <code>hidden</code> while the
+window is plainly on screen means occlusion tracking has decided otherwise, and every timing taken
+in that state is worthless.</p>
+
+        
+        <!-- Inside the content column rather than a sibling of <main>, so that it
+             needs no change to the page's grid placement. The Imperial credit is
+             worded as the splash screen words it, and is text: the College's logo
+             is not ours to place, and its brand guidelines govern its use. -->
+        <footer class="site-footer">
+            <p><span class="wordmark">ISSIE</span> &mdash; Interactive Schematic Simulator with Integrated Editor.</p>
+            <p>Developed by staff and students of the
+                <a href="https://www.imperial.ac.uk/electrical-engineering">Department of Electrical
+                and Electronic Engineering, Imperial College London</a>.</p>
+            <p><a href="https://github.com/tomcl/issie/">Source on GitHub</a> &middot;
+                <a href="https://github.com/tomcl/issie/blob/master/LICENSE.md">GNU GPL v3 or later</a> &middot;
+                <a href="https://github.com/tomcl/issie/releases/">Releases</a></p>
+        </footer>
+    </div>
+</main>
+<aside id="fsdocs-page-menu">
+    <p id="on-this-page">On this page</p>
+    <ul>
+  <li class="level-1">
+    <a href="#Driving-Issie-from-outside-it">
+      Driving Issie from outside it
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#Why-it-exists">
+      Why it exists
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#Waiting-for-a-condition-rather-than-for-a-duration">
+      Waiting for a condition rather than for a duration
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#A-script">
+      A script
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#Adding-a-command">
+      Adding a command
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#How-the-render-signal-works">
+      How the render signal works
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#A-window-nobody-can-see-does-not-render">
+      A window nobody can see does not render
+    </a>
+  </li>
+</ul>
+</aside>
+<dialog>
+    <input type="search" placeholder="Search docs" />
+    <div class="results">
+        <ul></ul>
+        <p class="empty">Type something to start searching.</p>
+    </div>
+</dialog>
+<script type="module" src="/issie/content/fsdocs-tips.js"></script>
+<script type="module" src="/issie/content/fsdocs-theme-toggle.js"></script>
+<script type="module" src="/issie/content/fsdocs-details-toggle.js"></script>
+<script type="module" src="/issie/content/fsdocs-theme.js"></script>
+<script type="module" src="/issie/content/fsdocs-search.js"></script>
+
+</body>
+</html>

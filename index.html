@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en" data-root="/issie/">
+<head>
+    <meta charset="UTF-8">
+    <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Tom Clarke and the ISSIE contributors, Imperial College London" name="author">
+    <!--
+      Opengraph properties (https://ogp.me/). og:url and og:image have to be
+      absolute - a relative one is ignored, which is why a link to this site used
+      to preview as a blank card. The origin is therefore written out here rather
+      than taken from the site-relative root substitution.
+      The description and og:description tags come from each page's
+      "description:" front matter, by way of the meta-tags substitution below.
+      Do not name a substitution inside a comment: it is replaced there too, and
+      the resulting tags are then inert inside the comment.
+    -->
+    <meta property="og:site_name" content="Issie">
+    <meta property="og:title" content="Digital design that explains itself" />
+    <meta property="og:url" content="https://tomcl.github.io/issie/index.html">
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://tomcl.github.io/issie/img/homePage/catalogue.png">
+    <meta property="og:image:alt" content="An ISSIE schematic beside the component Catalogue">
+    <!-- Twitter cards (https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/summary-card-with-large-image) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Digital design that explains itself">
+    <meta name="twitter:image" content="https://tomcl.github.io/issie/img/homePage/catalogue.png">
+    <link rel="canonical" href="https://tomcl.github.io/issie/index.html">
+    <meta name="description" content="Issie is a free, cross-platform schematic editor and simulator for digital logic, used to teach hierarchical hardware design at Imperial College London.">
+<meta name="twitter:site" content="Issie is a free, cross-platform schematic editor and simulator for digital logic, used to teach hierarchical hardware design at Imperial College London.">
+<meta name="og:description" content="Issie is a free, cross-platform schematic editor and simulator for digital logic, used to teach hierarchical hardware design at Imperial College London.">
+    <title>Digital design that explains itself | Issie</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="/issie/img/favicon.ico" rel="icon" sizes="32x32" type="image/x-icon"/>
+    <script type="application/javascript" src="/issie/content/fsdocs-theme-set-dark.js"></script>
+    <script type="application/javascript" src="/issie/content/fsdocs-details-set-expanded.js"></script>
+    <link href="/issie/content/fsdocs-default.css" rel="stylesheet" type="text/css"/>
+    <link href="/issie/content/fsdocs-theme.css" rel="stylesheet" type="text/css"/>
+    
+    
+</head>
+<body class="content">
+<header>
+    <div class="start">
+        <div id="menu-toggle">
+            <iconify-icon class="icon closed" height="22" icon="eva:menu-fill" width="22"></iconify-icon>
+            <iconify-icon class="icon open" height="22" icon="mi:close" width="22"></iconify-icon>
+            <input type="checkbox" name="mobile-menu" />
+            <ul class="menu">
+                <li class="nav-header">Links</li>
+                <li class="license-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/blob/master/LICENSE.md">License</a>
+                </li>
+                <li class="release-notes-menu-item builtin-menu-item nav-item"><a class="nav-link"
+                                        href="https://github.com/tomcl/issie/releases/">Release
+                    Notes</a></li>
+                <li class="repository-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/">Source
+                    Repository</a></li>
+                <li class="nav-header ">
+  Documentation
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/features.html">
+    Features
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/gettingStarted.html">
+    Getting Started
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/userGuide.html">
+    User Tutorial
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/coolFeatures.html">
+    Schematic Editor Features
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/verilogComp.html">
+    Verilog Components
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/verilogGenerate.html">
+    Verilog Output
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/parameterSystem.html">
+    Parameter System
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/reports.html">
+    Technical Reports
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/issiestick.html">
+    ISSIE-Stick FPGA hardware
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/about.html">
+    About Issie
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/contact.html">
+    Contacts
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/Updating the documentation.html">
+    Updating This Documentation
+  </a>
+</li>             
+<li class="nav-header ">
+  Other
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/mutableState.html">
+    Global mutable state: policy and cleanup list
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/BUILD_OPTIMIZATION.html">
+    Build Speed and Fable Caching
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sheetDescriptionDsl.html">
+    Making sheets from a program
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/repoReview.html">
+    Review of the documentation and code
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/openIssues.html">
+    Known rough edges
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sidecarInvariants.html">
+    Invariants of the .NET simulator and its protocol
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/ramOverTheWire.html">
+    Reading a RAM from either simulator
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/ramRepresentation.html">
+    How a RAM is represented in the fast simulator
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/inspectingTheCanvas.html">
+    Inspecting the draw block from outside the app
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/verilogTesting.html">
+    Testing the Verilog subsystem
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/stepSimOnDotnet.html">
+    Run the step simulator under .NET
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/wireRouting.html">
+    How a wire gets its shape
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/simulatorStructure.html">
+    How the simulator is put together
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sidecarSimulation.html">
+    Simulation and waveform generation in a .NET sidecar
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/drivingTheApp.html">
+    Driving Issie from outside it
+
+  </a>
+</li>             
+<li class="nav-header ">
+  Blog Updates
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2025-04-09-five-years.html">
+    Five years of Issie
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2026-09-10-Issie-v6-0-9.html">
+    Issie v6.0.x
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2025-04-04-Issie-v5-9-3.html">
+    ISSIE v5.9.3
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2024-09-25-Issie-v5-2-0.html">
+    ISSIE v5.2.0
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-12-25-Issie-v3-0-9.html">
+    ISSIE v3.0.9  - Happy Christmas!
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-09-20-Issie-v3-0-1.html">
+    ISSIE v3.0.1
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-05-04-Issie-v3-0-0.html">
+    ISSIE v3.0.0
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2021-07-04-Issie-v2-1-0.html">
+    ISSIE v2.1.0
+  </a>
+</li>
+                <li class="nav-header">
+  API Reference
+</li>             
+<li class="nav-item">
+  <a class="nav-link" href="/issie/reference/index.html">
+    All Namespaces
+  </a>
+</li>
+            </ul>
+        </div>
+        <a href="/issie/">
+            <!-- The chip mark, matching the application splash screen. Written out rather
+                 than left to the FsDocsLogoSource project property, which fsdocs did not
+                 apply to content pages even once its own log reported the new value. -->
+            <img alt="Issie logo" src="/issie/img/issie-chip.svg" width="36" height="30">
+            <strong>Issie</strong>
+        </a>
+    </div>
+    <div class="end">
+        <a href="https://github.com/tomcl/issie/" target="_blank">
+            <iconify-icon icon="uil:github" width="26" height="26"></iconify-icon>
+        </a>
+        <iconify-icon id="search-btn" icon="carbon:search" class="search" width="24" height="24"></iconify-icon>
+        <fsdocs-theme-toggle></fsdocs-theme-toggle>
+    </div>
+</header>
+<aside id="fsdocs-main-menu">
+    <ul class="menu">
+        <li class="nav-header">Links</li>
+        <li class="license-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/blob/master/LICENSE.md">License</a>
+        </li>
+        <li class="release-notes-menu-item builtin-menu-item nav-item"><a class="nav-link"
+                                href="https://github.com/tomcl/issie/releases/">Release
+            Notes</a></li>
+        <li class="repository-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/">Source
+            Repository</a></li>
+        <li class="repository-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/wiki">Developers Wiki
+                </a></li>
+    
+        <li class="nav-header ">
+  Documentation
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/features.html">
+    Features
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/gettingStarted.html">
+    Getting Started
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/userGuide.html">
+    User Tutorial
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/coolFeatures.html">
+    Schematic Editor Features
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/verilogComp.html">
+    Verilog Components
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/verilogGenerate.html">
+    Verilog Output
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/parameterSystem.html">
+    Parameter System
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/reports.html">
+    Technical Reports
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/issiestick.html">
+    ISSIE-Stick FPGA hardware
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/about.html">
+    About Issie
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/contact.html">
+    Contacts
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/Updating the documentation.html">
+    Updating This Documentation
+  </a>
+</li>             
+<li class="nav-header ">
+  Other
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/mutableState.html">
+    Global mutable state: policy and cleanup list
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/BUILD_OPTIMIZATION.html">
+    Build Speed and Fable Caching
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sheetDescriptionDsl.html">
+    Making sheets from a program
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/repoReview.html">
+    Review of the documentation and code
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/openIssues.html">
+    Known rough edges
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sidecarInvariants.html">
+    Invariants of the .NET simulator and its protocol
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/ramOverTheWire.html">
+    Reading a RAM from either simulator
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/ramRepresentation.html">
+    How a RAM is represented in the fast simulator
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/inspectingTheCanvas.html">
+    Inspecting the draw block from outside the app
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/verilogTesting.html">
+    Testing the Verilog subsystem
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/stepSimOnDotnet.html">
+    Run the step simulator under .NET
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/wireRouting.html">
+    How a wire gets its shape
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/simulatorStructure.html">
+    How the simulator is put together
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sidecarSimulation.html">
+    Simulation and waveform generation in a .NET sidecar
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/drivingTheApp.html">
+    Driving Issie from outside it
+
+  </a>
+</li>             
+<li class="nav-header ">
+  Blog Updates
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2025-04-09-five-years.html">
+    Five years of Issie
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2026-09-10-Issie-v6-0-9.html">
+    Issie v6.0.x
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2025-04-04-Issie-v5-9-3.html">
+    ISSIE v5.9.3
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2024-09-25-Issie-v5-2-0.html">
+    ISSIE v5.2.0
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-12-25-Issie-v3-0-9.html">
+    ISSIE v3.0.9  - Happy Christmas!
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-09-20-Issie-v3-0-1.html">
+    ISSIE v3.0.1
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-05-04-Issie-v3-0-0.html">
+    ISSIE v3.0.0
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2021-07-04-Issie-v2-1-0.html">
+    ISSIE v2.1.0
+  </a>
+</li>
+        <li class="nav-header">
+  API Reference
+</li>             
+<li class="nav-item">
+  <a class="nav-link" href="/issie/reference/index.html">
+    All Namespaces
+  </a>
+</li>
+    </ul>
+</aside>
+<main>
+    <div id="content">
+        
+<h1><a name="Digital-design-that-explains-itself" class="anchor" href="#Digital-design-that-explains-itself">Digital design that explains itself</a></h1>
+<p><strong>ISSIE is a free, cross-platform editor and simulator for digital logic: draw a schematic,
+simulate it, and see the waveforms — without reading a manual first.</strong></p>
+<img src="img/homePage/keyFeatures1.gif" alt="Placing components from the Catalogue onto an ISSIE schematic and wiring them up" width="1899" height="948" />
+<!--
+  Written as HTML rather than markdown: FSharp.Formatting mis-parses a bold link
+  at the start of a paragraph - `**[text](url)**` comes out as `*<em>text</em>*`.
+-->
+<div class="cta">
+<p><strong><a href="https://github.com/tomcl/issie/releases/latest">Download ISSIE</a></strong>
+&mdash; Windows, macOS and Linux, x64 and Arm64. Unzip and run; no installation, no account.</p>
+<p><strong><a href="userGuide.html">Follow the one-page tutorial</a></strong>
+&mdash; from an AND gate to a clocked design with waveforms, in one sitting.</p>
+<p><strong><a href="features.html">See everything it does</a></strong>
+&mdash; the full feature reference.</p>
+</div>
+<h2><a name="Why-ISSIE-exists" class="anchor" href="#Why-ISSIE-exists">Why ISSIE exists</a></h2>
+<p>Industry CAD systems are powerful and complex to learn. Educational tools are teachable and don't
+scale. ISSIE is built on the belief that this is a false choice: a tool can be learnable in the
+first ten minutes <em>and</em> still be used to design and simulate large designs.</p>
+<p>It is developed by staff and undergraduates at Imperial College London, and has been used to teach
+first-year digital electronics since 2020.</p>
+<h2><a name="Errors-tell-you-how-to-fix-them" class="anchor" href="#Errors-tell-you-how-to-fix-them">Errors tell you how to fix them</a></h2>
+<p>This is ISSIE's core design principle, and the clearest thing that sets it apart. Every error names
+what is wrong, highlights the components and connections responsible on the schematic, and says
+what to do about it:</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left"><p>What went wrong</p></th>
+<th align="left"><p>What ISSIE tells you</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><p>Bus widths disagree</p></td>
+<td align="left"><p><em>Wrong wire width. Target port expects a 4-bit signal, but source port produces an 8-bit signal.</em></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p>Two wires into one input</p></td>
+<td align="left"><p><em>A component input port must have precisely one driving component, but 2 were found. If you want to merge wires together use a MergeWires component, not direct connection.</em></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p>A <code>.ram</code> file that will not parse</p></td>
+<td align="left"><p><em>Line 7: 'ff ff ff' has 3 items: valid lines consist of two numbers</em></p></td>
+</tr>
+</tbody>
+</table>
+
+<p>Where the fix is unambiguous, ISSIE offers a button that applies it <strong>and restarts the
+simulation</strong>, so the loop closes. <a href="features.html#Errors-tell-you-how-to-fix-them">More on how errors are handled</a>.</p>
+<h2><a name="No-manual-needed" class="anchor" href="#No-manual-needed">No manual needed</a></h2>
+<p>Every component in the Catalogue and every field in the Properties pane explains itself when you
+hover it. The Catalogue's search box matches those explanations as well as the names, so "subtract"
+finds the N bits XOR. Right-click anything — a component, a wire, the canvas, a sheet in the tree —
+and you get exactly the actions that apply there, each labelled with its keyboard shortcut. The
+shortcut table in <strong>Info</strong> is generated from the table the key dispatcher reads, for your platform,
+so it cannot list a key that does not work.</p>
+<p>Five worked demo projects ship with ISSIE, from a full adder to an EEP1 CPU running a sieve of
+Eratosthenes. They reset every time you open them, so you can take them apart freely.</p>
+<h2><a name="Three-ways-to-simulate" class="anchor" href="#Three-ways-to-simulate">Three ways to simulate</a></h2>
+<img src="img/homePage/waveSim.gif" alt="The ISSIE waveform simulator showing signals from several sheets of a design" width="1899" height="948" loading="lazy" />
+<ul>
+<li><strong>Step simulation</strong> — set inputs, read outputs, step the clock, with values in the radix you choose.</li>
+<li>
+<strong>Truth tables</strong> — for a whole sheet or just the components you select, reducible by hiding
+columns, constraining inputs, or switching inputs to algebraic variables to get a symbolic
+expression instead of 2ⁿ rows.
+</li>
+<li>
+<strong>The waveform simulator</strong> — the whole design hierarchy, not just the top sheet; search for
+signals by name, add them by right-clicking the schematic, read values at a cursor, and scroll
+past the end to extend the simulation. Rest the mouse on any wire of the schematic and its value
+at the cursor cycle appears beside the pointer.
+</li>
+</ul>
+<p>ISSIE has its own simulator. The first version simulated a RISC CPU at 10 cycles per second; it now
+runs 100,000 cycles of the same CPU in about a second.</p>
+<h2><a name="Designs-that-scale" class="anchor" href="#Designs-that-scale">Designs that scale</a></h2>
+<p>Any sheet can be used as a custom component inside another, any number of times, and the <strong>Sheet</strong>
+menu draws the whole project as a tree. Sheets can take <strong>integer parameters</strong> — <code>WIDTH</code>, <code>DEPTH</code> —
+used in arithmetic expressions for bus widths, constants and memory sizes, with each use of the
+sheet supplying its own values, so two instances of one sheet can legitimately differ. Ready-made
+parameterised components can be written as ordinary ISSIE designs and shared as
+<strong>component libraries</strong>.</p>
+<p>A design can be written out as synthesisable Verilog for your own FPGA toolchain, and a component's
+logic can be written <em>in</em> SystemVerilog instead of drawn.</p>
+<h2><a name="Practical-matters" class="anchor" href="#Practical-matters">Practical matters</a></h2>
+<ul>
+<li>
+<strong>Free and open source</strong>, on <a href="https://github.com/tomcl/issie">GitHub</a> under the
+<a href="https://github.com/tomcl/issie/blob/master/LICENSE.md">GNU GPL v3 or later</a>.
+</li>
+<li>
+<strong>Windows, macOS and Linux</strong>, each built for x64 and Arm64. No installation and no system
+changes: unzip and run. About 200 MB.
+</li>
+<li>
+<strong>Your files are yours.</strong> One human-readable JSON file per sheet, in a folder you choose. No
+cloud, no account, no telemetry. Every sheet is continuously backed up inside the project.
+</li>
+<li>
+<strong>Actively developed.</strong> Every release and what changed in it is on the
+<a href="https://github.com/tomcl/issie/releases">releases page</a>.
+</li>
+</ul>
+<br>
+<p><strong><a href="gettingStarted.html">Get ISSIE</a></strong> &middot;
+<strong><a href="userGuide.html">One-page tutorial</a></strong> &middot;
+<strong><a href="features.html">Full feature reference</a></strong> &middot;
+<strong><a href="coolFeatures.html">Editor operations</a></strong> &middot;
+<strong><a href="about.html">About the project</a></strong></p>
+
+        
+        <!-- Inside the content column rather than a sibling of <main>, so that it
+             needs no change to the page's grid placement. The Imperial credit is
+             worded as the splash screen words it, and is text: the College's logo
+             is not ours to place, and its brand guidelines govern its use. -->
+        <footer class="site-footer">
+            <p><span class="wordmark">ISSIE</span> &mdash; Interactive Schematic Simulator with Integrated Editor.</p>
+            <p>Developed by staff and students of the
+                <a href="https://www.imperial.ac.uk/electrical-engineering">Department of Electrical
+                and Electronic Engineering, Imperial College London</a>.</p>
+            <p><a href="https://github.com/tomcl/issie/">Source on GitHub</a> &middot;
+                <a href="https://github.com/tomcl/issie/blob/master/LICENSE.md">GNU GPL v3 or later</a> &middot;
+                <a href="https://github.com/tomcl/issie/releases/">Releases</a></p>
+        </footer>
+    </div>
+</main>
+<aside id="fsdocs-page-menu">
+    <p id="on-this-page">On this page</p>
+    <ul>
+  <li class="level-1">
+    <a href="#Digital-design-that-explains-itself">
+      Digital design that explains itself
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#Why-ISSIE-exists">
+      Why ISSIE exists
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#Errors-tell-you-how-to-fix-them">
+      Errors tell you how to fix them
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#No-manual-needed">
+      No manual needed
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#Three-ways-to-simulate">
+      Three ways to simulate
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#Designs-that-scale">
+      Designs that scale
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#Practical-matters">
+      Practical matters
+    </a>
+  </li>
+</ul>
+</aside>
+<dialog>
+    <input type="search" placeholder="Search docs" />
+    <div class="results">
+        <ul></ul>
+        <p class="empty">Type something to start searching.</p>
+    </div>
+</dialog>
+<script type="module" src="/issie/content/fsdocs-tips.js"></script>
+<script type="module" src="/issie/content/fsdocs-theme-toggle.js"></script>
+<script type="module" src="/issie/content/fsdocs-details-toggle.js"></script>
+<script type="module" src="/issie/content/fsdocs-theme.js"></script>
+<script type="module" src="/issie/content/fsdocs-search.js"></script>
+
+</body>
+</html>

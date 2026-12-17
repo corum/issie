@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en" data-root="/issie/">
+<head>
+    <meta charset="UTF-8">
+    <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Tom Clarke and the ISSIE contributors, Imperial College London" name="author">
+    <!--
+      Opengraph properties (https://ogp.me/). og:url and og:image have to be
+      absolute - a relative one is ignored, which is why a link to this site used
+      to preview as a blank card. The origin is therefore written out here rather
+      than taken from the site-relative root substitution.
+      The description and og:description tags come from each page's
+      "description:" front matter, by way of the meta-tags substitution below.
+      Do not name a substitution inside a comment: it is replaced there too, and
+      the resulting tags are then inert inside the comment.
+    -->
+    <meta property="og:site_name" content="Issie">
+    <meta property="og:title" content="Build Speed and Fable Caching
+" />
+    <meta property="og:url" content="https://tomcl.github.io/issie/BUILD_OPTIMIZATION.html">
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://tomcl.github.io/issie/img/homePage/catalogue.png">
+    <meta property="og:image:alt" content="An ISSIE schematic beside the component Catalogue">
+    <!-- Twitter cards (https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/summary-card-with-large-image) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Build Speed and Fable Caching
+">
+    <meta name="twitter:image" content="https://tomcl.github.io/issie/img/homePage/catalogue.png">
+    <link rel="canonical" href="https://tomcl.github.io/issie/BUILD_OPTIMIZATION.html">
+    
+    <title>Build Speed and Fable Caching
+ | Issie</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="/issie/img/favicon.ico" rel="icon" sizes="32x32" type="image/x-icon"/>
+    <script type="application/javascript" src="/issie/content/fsdocs-theme-set-dark.js"></script>
+    <script type="application/javascript" src="/issie/content/fsdocs-details-set-expanded.js"></script>
+    <link href="/issie/content/fsdocs-default.css" rel="stylesheet" type="text/css"/>
+    <link href="/issie/content/fsdocs-theme.css" rel="stylesheet" type="text/css"/>
+    
+    
+</head>
+<body class="content">
+<header>
+    <div class="start">
+        <div id="menu-toggle">
+            <iconify-icon class="icon closed" height="22" icon="eva:menu-fill" width="22"></iconify-icon>
+            <iconify-icon class="icon open" height="22" icon="mi:close" width="22"></iconify-icon>
+            <input type="checkbox" name="mobile-menu" />
+            <ul class="menu">
+                <li class="nav-header">Links</li>
+                <li class="license-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/blob/master/LICENSE.md">License</a>
+                </li>
+                <li class="release-notes-menu-item builtin-menu-item nav-item"><a class="nav-link"
+                                        href="https://github.com/tomcl/issie/releases/">Release
+                    Notes</a></li>
+                <li class="repository-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/">Source
+                    Repository</a></li>
+                <li class="nav-header ">
+  Documentation
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/features.html">
+    Features
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/gettingStarted.html">
+    Getting Started
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/userGuide.html">
+    User Tutorial
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/coolFeatures.html">
+    Schematic Editor Features
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/verilogComp.html">
+    Verilog Components
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/verilogGenerate.html">
+    Verilog Output
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/parameterSystem.html">
+    Parameter System
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/reports.html">
+    Technical Reports
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/issiestick.html">
+    ISSIE-Stick FPGA hardware
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/about.html">
+    About Issie
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/contact.html">
+    Contacts
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/Updating the documentation.html">
+    Updating This Documentation
+  </a>
+</li>             
+<li class="nav-header active">
+  Other
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/mutableState.html">
+    Global mutable state: policy and cleanup list
+
+  </a>
+</li>             
+<li class="nav-item active">
+  <a class="nav-link" href="/issie/BUILD_OPTIMIZATION.html">
+    Build Speed and Fable Caching
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sheetDescriptionDsl.html">
+    Making sheets from a program
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/repoReview.html">
+    Review of the documentation and code
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/openIssues.html">
+    Known rough edges
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sidecarInvariants.html">
+    Invariants of the .NET simulator and its protocol
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/ramOverTheWire.html">
+    Reading a RAM from either simulator
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/ramRepresentation.html">
+    How a RAM is represented in the fast simulator
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/inspectingTheCanvas.html">
+    Inspecting the draw block from outside the app
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/verilogTesting.html">
+    Testing the Verilog subsystem
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/stepSimOnDotnet.html">
+    Run the step simulator under .NET
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/wireRouting.html">
+    How a wire gets its shape
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/simulatorStructure.html">
+    How the simulator is put together
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sidecarSimulation.html">
+    Simulation and waveform generation in a .NET sidecar
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/drivingTheApp.html">
+    Driving Issie from outside it
+
+  </a>
+</li>             
+<li class="nav-header ">
+  Blog Updates
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2025-04-09-five-years.html">
+    Five years of Issie
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2026-09-10-Issie-v6-0-9.html">
+    Issie v6.0.x
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2025-04-04-Issie-v5-9-3.html">
+    ISSIE v5.9.3
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2024-09-25-Issie-v5-2-0.html">
+    ISSIE v5.2.0
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-12-25-Issie-v3-0-9.html">
+    ISSIE v3.0.9  - Happy Christmas!
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-09-20-Issie-v3-0-1.html">
+    ISSIE v3.0.1
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-05-04-Issie-v3-0-0.html">
+    ISSIE v3.0.0
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2021-07-04-Issie-v2-1-0.html">
+    ISSIE v2.1.0
+  </a>
+</li>
+                <li class="nav-header">
+  API Reference
+</li>             
+<li class="nav-item">
+  <a class="nav-link" href="/issie/reference/index.html">
+    All Namespaces
+  </a>
+</li>
+            </ul>
+        </div>
+        <a href="/issie/">
+            <!-- The chip mark, matching the application splash screen. Written out rather
+                 than left to the FsDocsLogoSource project property, which fsdocs did not
+                 apply to content pages even once its own log reported the new value. -->
+            <img alt="Issie logo" src="/issie/img/issie-chip.svg" width="36" height="30">
+            <strong>Issie</strong>
+        </a>
+    </div>
+    <div class="end">
+        <a href="https://github.com/tomcl/issie/" target="_blank">
+            <iconify-icon icon="uil:github" width="26" height="26"></iconify-icon>
+        </a>
+        <iconify-icon id="search-btn" icon="carbon:search" class="search" width="24" height="24"></iconify-icon>
+        <fsdocs-theme-toggle></fsdocs-theme-toggle>
+    </div>
+</header>
+<aside id="fsdocs-main-menu">
+    <ul class="menu">
+        <li class="nav-header">Links</li>
+        <li class="license-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/blob/master/LICENSE.md">License</a>
+        </li>
+        <li class="release-notes-menu-item builtin-menu-item nav-item"><a class="nav-link"
+                                href="https://github.com/tomcl/issie/releases/">Release
+            Notes</a></li>
+        <li class="repository-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/">Source
+            Repository</a></li>
+        <li class="repository-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/wiki">Developers Wiki
+                </a></li>
+    
+        <li class="nav-header ">
+  Documentation
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/features.html">
+    Features
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/gettingStarted.html">
+    Getting Started
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/userGuide.html">
+    User Tutorial
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/coolFeatures.html">
+    Schematic Editor Features
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/verilogComp.html">
+    Verilog Components
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/verilogGenerate.html">
+    Verilog Output
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/parameterSystem.html">
+    Parameter System
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/reports.html">
+    Technical Reports
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/issiestick.html">
+    ISSIE-Stick FPGA hardware
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/about.html">
+    About Issie
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/contact.html">
+    Contacts
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/Updating the documentation.html">
+    Updating This Documentation
+  </a>
+</li>             
+<li class="nav-header active">
+  Other
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/mutableState.html">
+    Global mutable state: policy and cleanup list
+
+  </a>
+</li>             
+<li class="nav-item active">
+  <a class="nav-link" href="/issie/BUILD_OPTIMIZATION.html">
+    Build Speed and Fable Caching
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sheetDescriptionDsl.html">
+    Making sheets from a program
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/repoReview.html">
+    Review of the documentation and code
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/openIssues.html">
+    Known rough edges
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sidecarInvariants.html">
+    Invariants of the .NET simulator and its protocol
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/ramOverTheWire.html">
+    Reading a RAM from either simulator
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/ramRepresentation.html">
+    How a RAM is represented in the fast simulator
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/inspectingTheCanvas.html">
+    Inspecting the draw block from outside the app
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/verilogTesting.html">
+    Testing the Verilog subsystem
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/stepSimOnDotnet.html">
+    Run the step simulator under .NET
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/wireRouting.html">
+    How a wire gets its shape
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/simulatorStructure.html">
+    How the simulator is put together
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sidecarSimulation.html">
+    Simulation and waveform generation in a .NET sidecar
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/drivingTheApp.html">
+    Driving Issie from outside it
+
+  </a>
+</li>             
+<li class="nav-header ">
+  Blog Updates
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2025-04-09-five-years.html">
+    Five years of Issie
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2026-09-10-Issie-v6-0-9.html">
+    Issie v6.0.x
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2025-04-04-Issie-v5-9-3.html">
+    ISSIE v5.9.3
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2024-09-25-Issie-v5-2-0.html">
+    ISSIE v5.2.0
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-12-25-Issie-v3-0-9.html">
+    ISSIE v3.0.9  - Happy Christmas!
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-09-20-Issie-v3-0-1.html">
+    ISSIE v3.0.1
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-05-04-Issie-v3-0-0.html">
+    ISSIE v3.0.0
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2021-07-04-Issie-v2-1-0.html">
+    ISSIE v2.1.0
+  </a>
+</li>
+        <li class="nav-header">
+  API Reference
+</li>             
+<li class="nav-item">
+  <a class="nav-link" href="/issie/reference/index.html">
+    All Namespaces
+  </a>
+</li>
+    </ul>
+</aside>
+<main>
+    <div id="content">
+        <h1><a name="Build-Speed-and-Fable-Caching" class="anchor" href="#Build-Speed-and-Fable-Caching">Build Speed and Fable Caching</a></h1>
+<p>How the dev build gets fast startup, and what silently makes it slow again.</p>
+<h2><a name="The-scripts" class="anchor" href="#The-scripts">The scripts</a></h2>
+<ul>
+<li>
+<code>npm run app</code> — <a href="https://github.com/tomcl/issie/blob/master/scripts/app.js"><code>scripts/app.js</code></a>: starts the app in whichever of <code>dev</code> /
+<code>dev:once</code> the generated JS already belongs to, so there is no mode to keep track of. Use this
+unless you specifically want one of them. <code>npm run app -- --which</code> says what it would pick and
+why without starting anything; anything else after <code>--</code> goes through to Electron.
+</li>
+<li>
+<code>npm run dev</code> — <a href="https://github.com/tomcl/issie/blob/master/scripts/dev.js"><code>scripts/dev.js</code></a> runs <code>dotnet fable watch</code> for <code>src/Main</code>
+and <code>src/Renderer</code> <strong>in parallel</strong>, then starts webpack + Electron
+(<a href="https://github.com/tomcl/issie/blob/master/scripts/start.js"><code>scripts/start.js</code></a>) as soon as both projects' generated JS is safe to
+load. Hot reload of renderer changes while running.
+</li>
+<li>
+<code>npm run dev:once</code> — same launcher with a one-shot compile and no watcher. When nothing changed
+since the last compile, Fable skips compilation entirely and the app is up in a few seconds.
+Edits need a rerun.
+</li>
+<li><code>npm run debug</code> — <code>dev</code> plus the <code>ASSERTS</code> define on the renderer.</li>
+<li>
+<code>npm run compile</code> — <a href="https://github.com/tomcl/issie/blob/master/scripts/parallel-compile.js"><code>scripts/parallel-compile.js</code></a>: one-shot
+parallel compile of both projects with the <code>PRODUCTION</code> define. Used by <code>pack</code> and <code>dist</code>.
+</li>
+<li><code>node scripts/dev.js --no-app</code> — either mode without launching Electron (compile check).</li>
+</ul>
+<p>Every one of these reaches <a href="https://github.com/tomcl/issie/blob/master/scripts/start.js"><code>scripts/start.js</code></a>, which frees the two ports it
+needs before using them (<a href="https://github.com/tomcl/issie/blob/master/scripts/free-port.js"><code>scripts/free-port.js</code></a>): 8672 for the webpack
+dev server and 9222 for the DevTools protocol that <code>scripts/inspect-canvas.js</code> talks to. A session
+interrupted in any of the usual ways leaves both held, and the failure that follows is worse than
+it sounds: the port is bound <em>after</em> a full Fable compile and after Electron has been told to open,
+so the window appears, stays blank, and the log says <code>ready</code>. A stale Electron on 9222 is quieter
+still — <code>inspect-canvas</code> connects to it and reports the previous run's canvas. Whoever holds the
+port is killed, whatever it is; that is a more reliable test than matching command lines.</p>
+<p>A <code>fable watch</code> holds no port, so nothing above reaches it — and it is the leftover that matters
+most, because it is still watching: it recompiles on the next file change and can flip the tree's
+build mode under whoever runs the app next. Every entry point above therefore starts by removing
+the watchers an interrupted session left (<a href="https://github.com/tomcl/issie/blob/master/scripts/free-watchers.js"><code>scripts/free-watchers.js</code></a>).</p>
+<p>That check has to be nearly free, since it runs before a <code>dev:once</code> that is otherwise instant on an
+unchanged tree, and Windows cannot list processes without spawning PowerShell — 250ms before it has
+done anything, 640ms for the query. So a watch session leaves a note in <code>build-fable</code> saying it
+started and who owned it, and removes the note when it ends properly. No note, or a note whose
+owner is still alive, means there is nothing to look for: about 10ms, and the usual answer. Only a
+note left by a session that was killed is worth the listing, and then a leftover is identified by
+its PARENT being gone rather than by its pid — the shell <code>dev.js</code> spawns it through dies with the
+session while the Fable process under it does not, which is the whole problem.</p>
+<p><a href="https://github.com/tomcl/issie/blob/master/scripts/clean-dev.js"><code>scripts/clean-dev.js</code></a> is still the tool for sweeping a whole abandoned
+session on request. It matches command lines rather than parentage, so it catches a watcher started
+some other way — and it will kill a running app, which is why it is a command you run and not
+something that happens at startup.</p>
+<h2><a name="How-Fable-decides-it-can-start-fast" class="anchor" href="#How-Fable-decides-it-can-start-fast">How Fable decides it can start fast</a></h2>
+<p>Fable has no on-disk cache of typed ASTs: a cold compile type-checks every file of the Renderer
+(~200 including dependencies) and takes on the order of a minute. What it does have:</p>
+<ol>
+<li>
+<strong>Project cracking cache</strong> (<code>build-fable/&lt;project&gt;/fable_modules/project_cracked.json</code>) —
+restoring project options takes ~200ms instead of several seconds.
+</li>
+<li>
+<strong>Up-to-date detection</strong> — if every generated <code>.fs.js</code> is strictly newer than its <code>.fs</code>, a
+one-shot compile is skipped entirely, and <code>fable watch</code> runs its <code>--run</code> command <em>immediately</em>
+(recompiling silently in the background to build its watch graph). <code>dev.js</code> uses that <code>--run</code>
+hook (<code>scripts/fable-ready.js</code>) as the signal to start Electron, so an unchanged tree starts
+the app in seconds either way.
+</li>
+</ol>
+<h2><a name="What-breaks-it" class="anchor" href="#What-breaks-it">What breaks it</a></h2>
+<ul>
+<li>
+<p><strong>A stale <code>.fs.js</code> timestamp</strong>, which <a href="https://github.com/tomcl/issie/blob/master/scripts/refresh-stale-output.js"><code>scripts/refresh-stale-output.js</code></a>
+exists to prevent. It pairs each generated file with its source through the <code>sources</code> entry of the
+source map beside it, since the output no longer sits next to the <code>.fs</code> — see
+<a href="https://github.com/tomcl/issie/blob/master/scripts/fable-output.js"><code>scripts/fable-output.js</code></a>. Fable rewrites an output file only when
+its <em>content</em> changed, and the up-to-date check above is about timestamps, so the two can
+disagree. A <code>.fs</code> whose mtime moves
+without its emitted JS changing — a comment or warning-only edit, a <code>git checkout</code>, a rebase —
+leaves an output that is perfectly current and still fails the check. <strong>A recompile does not fix
+it</strong>: nothing changed, so nothing is written, so every subsequent startup pays the full ~1 minute
+again, indefinitely.</p>
+<p>So <code>dev.js</code> and <code>parallel-compile.js</code> both run <code>refresh-stale-output.js</code> after a successful
+compile, when every output is current by construction, and it prints what it touched. To run it
+by hand, or on a directory of your own:</p>
+<table class="pre"><tr><td class="snippet"><pre class="fssnip"><code lang="bash">node scripts/refresh-stale-output.js [dir ...]
+</code></pre></td></tr></table>
+</li>
+<li>
+<p><strong>Switching build modes.</strong> <code>fable watch</code> implicitly adds the <code>DEBUG</code> define (this is what
+enables Elmish HMR), so <code>dev</code>, <code>dev:once</code>, <code>debug</code> (<code>ASSERTS</code>) and <code>compile</code> (<code>PRODUCTION</code>) are
+four different builds. Each switch between them invalidates the up-to-date state and costs one
+full recompile; staying in one mode stays fast. <code>npm run app</code> avoids the question by going
+wherever the tree already is.</p>
+<p>Which mode the tree is in is recorded per project in <code>fable_modules</code>, and only one cache exists
+at a time: watch writes <code>project_cracked_debug.json</code>, every other mode writes
+<code>project_cracked.json</code> holding the defines it used. <code>npm run app -- --which</code> reads them out.</p>
+<p>Note for anyone verifying a change compiles: <code>npm run compile</code> leaves the tree in <code>PRODUCTION</code>,
+so the next <code>dev</code> or <code>dev:once</code> pays a full recompile. <code>node scripts/dev.js --once --no-app</code> is
+the same check without that cost.</p>
+</li>
+<li>
+<p><strong>Changed compiler options.</strong> Any option change — defines, <code>--verbose</code>, source maps — is
+recorded in the cracking cache and defeats output reuse for the next run. In particular a
+<code>--verbose</code> diagnostic run makes the <em>following</em> plain run recompile.</p>
+</li>
+</ul>
+<p>If the cache seems wedged, <code>dotnet fable clean</code> in the project directory removes the generated
+files and caches for a genuinely fresh start.</p>
+
+        
+        <!-- Inside the content column rather than a sibling of <main>, so that it
+             needs no change to the page's grid placement. The Imperial credit is
+             worded as the splash screen words it, and is text: the College's logo
+             is not ours to place, and its brand guidelines govern its use. -->
+        <footer class="site-footer">
+            <p><span class="wordmark">ISSIE</span> &mdash; Interactive Schematic Simulator with Integrated Editor.</p>
+            <p>Developed by staff and students of the
+                <a href="https://www.imperial.ac.uk/electrical-engineering">Department of Electrical
+                and Electronic Engineering, Imperial College London</a>.</p>
+            <p><a href="https://github.com/tomcl/issie/">Source on GitHub</a> &middot;
+                <a href="https://github.com/tomcl/issie/blob/master/LICENSE.md">GNU GPL v3 or later</a> &middot;
+                <a href="https://github.com/tomcl/issie/releases/">Releases</a></p>
+        </footer>
+    </div>
+</main>
+<aside id="fsdocs-page-menu">
+    <p id="on-this-page">On this page</p>
+    <ul>
+  <li class="level-1">
+    <a href="#Build-Speed-and-Fable-Caching">
+      Build Speed and Fable Caching
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#The-scripts">
+      The scripts
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#How-Fable-decides-it-can-start-fast">
+      How Fable decides it can start fast
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#What-breaks-it">
+      What breaks it
+    </a>
+  </li>
+</ul>
+</aside>
+<dialog>
+    <input type="search" placeholder="Search docs" />
+    <div class="results">
+        <ul></ul>
+        <p class="empty">Type something to start searching.</p>
+    </div>
+</dialog>
+<script type="module" src="/issie/content/fsdocs-tips.js"></script>
+<script type="module" src="/issie/content/fsdocs-theme-toggle.js"></script>
+<script type="module" src="/issie/content/fsdocs-details-toggle.js"></script>
+<script type="module" src="/issie/content/fsdocs-theme.js"></script>
+<script type="module" src="/issie/content/fsdocs-search.js"></script>
+
+</body>
+</html>

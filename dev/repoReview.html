@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en" data-root="/issie/">
+<head>
+    <meta charset="UTF-8">
+    <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Tom Clarke and the ISSIE contributors, Imperial College London" name="author">
+    <!--
+      Opengraph properties (https://ogp.me/). og:url and og:image have to be
+      absolute - a relative one is ignored, which is why a link to this site used
+      to preview as a blank card. The origin is therefore written out here rather
+      than taken from the site-relative root substitution.
+      The description and og:description tags come from each page's
+      "description:" front matter, by way of the meta-tags substitution below.
+      Do not name a substitution inside a comment: it is replaced there too, and
+      the resulting tags are then inert inside the comment.
+    -->
+    <meta property="og:site_name" content="Issie">
+    <meta property="og:title" content="Review of the documentation and code
+" />
+    <meta property="og:url" content="https://tomcl.github.io/issie/dev/repoReview.html">
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://tomcl.github.io/issie/img/homePage/catalogue.png">
+    <meta property="og:image:alt" content="An ISSIE schematic beside the component Catalogue">
+    <!-- Twitter cards (https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/summary-card-with-large-image) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Review of the documentation and code
+">
+    <meta name="twitter:image" content="https://tomcl.github.io/issie/img/homePage/catalogue.png">
+    <link rel="canonical" href="https://tomcl.github.io/issie/dev/repoReview.html">
+    
+    <title>Review of the documentation and code
+ | Issie</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="/issie/img/favicon.ico" rel="icon" sizes="32x32" type="image/x-icon"/>
+    <script type="application/javascript" src="/issie/content/fsdocs-theme-set-dark.js"></script>
+    <script type="application/javascript" src="/issie/content/fsdocs-details-set-expanded.js"></script>
+    <link href="/issie/content/fsdocs-default.css" rel="stylesheet" type="text/css"/>
+    <link href="/issie/content/fsdocs-theme.css" rel="stylesheet" type="text/css"/>
+    
+    
+</head>
+<body class="content">
+<header>
+    <div class="start">
+        <div id="menu-toggle">
+            <iconify-icon class="icon closed" height="22" icon="eva:menu-fill" width="22"></iconify-icon>
+            <iconify-icon class="icon open" height="22" icon="mi:close" width="22"></iconify-icon>
+            <input type="checkbox" name="mobile-menu" />
+            <ul class="menu">
+                <li class="nav-header">Links</li>
+                <li class="license-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/blob/master/LICENSE.md">License</a>
+                </li>
+                <li class="release-notes-menu-item builtin-menu-item nav-item"><a class="nav-link"
+                                        href="https://github.com/tomcl/issie/releases/">Release
+                    Notes</a></li>
+                <li class="repository-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/">Source
+                    Repository</a></li>
+                <li class="nav-header ">
+  Documentation
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/features.html">
+    Features
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/gettingStarted.html">
+    Getting Started
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/userGuide.html">
+    User Tutorial
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/coolFeatures.html">
+    Schematic Editor Features
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/verilogComp.html">
+    Verilog Components
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/verilogGenerate.html">
+    Verilog Output
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/parameterSystem.html">
+    Parameter System
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/reports.html">
+    Technical Reports
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/issiestick.html">
+    ISSIE-Stick FPGA hardware
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/about.html">
+    About Issie
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/contact.html">
+    Contacts
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/Updating the documentation.html">
+    Updating This Documentation
+  </a>
+</li>             
+<li class="nav-header active">
+  Other
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/mutableState.html">
+    Global mutable state: policy and cleanup list
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/BUILD_OPTIMIZATION.html">
+    Build Speed and Fable Caching
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sheetDescriptionDsl.html">
+    Making sheets from a program
+
+  </a>
+</li>             
+<li class="nav-item active">
+  <a class="nav-link" href="/issie/dev/repoReview.html">
+    Review of the documentation and code
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/openIssues.html">
+    Known rough edges
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sidecarInvariants.html">
+    Invariants of the .NET simulator and its protocol
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/ramOverTheWire.html">
+    Reading a RAM from either simulator
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/ramRepresentation.html">
+    How a RAM is represented in the fast simulator
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/inspectingTheCanvas.html">
+    Inspecting the draw block from outside the app
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/verilogTesting.html">
+    Testing the Verilog subsystem
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/stepSimOnDotnet.html">
+    Run the step simulator under .NET
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/wireRouting.html">
+    How a wire gets its shape
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/simulatorStructure.html">
+    How the simulator is put together
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sidecarSimulation.html">
+    Simulation and waveform generation in a .NET sidecar
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/drivingTheApp.html">
+    Driving Issie from outside it
+
+  </a>
+</li>             
+<li class="nav-header ">
+  Blog Updates
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2025-04-09-five-years.html">
+    Five years of Issie
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2026-09-10-Issie-v6-0-9.html">
+    Issie v6.0.x
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2025-04-04-Issie-v5-9-3.html">
+    ISSIE v5.9.3
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2024-09-25-Issie-v5-2-0.html">
+    ISSIE v5.2.0
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-12-25-Issie-v3-0-9.html">
+    ISSIE v3.0.9  - Happy Christmas!
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-09-20-Issie-v3-0-1.html">
+    ISSIE v3.0.1
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-05-04-Issie-v3-0-0.html">
+    ISSIE v3.0.0
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2021-07-04-Issie-v2-1-0.html">
+    ISSIE v2.1.0
+  </a>
+</li>
+                <li class="nav-header">
+  API Reference
+</li>             
+<li class="nav-item">
+  <a class="nav-link" href="/issie/reference/index.html">
+    All Namespaces
+  </a>
+</li>
+            </ul>
+        </div>
+        <a href="/issie/">
+            <!-- The chip mark, matching the application splash screen. Written out rather
+                 than left to the FsDocsLogoSource project property, which fsdocs did not
+                 apply to content pages even once its own log reported the new value. -->
+            <img alt="Issie logo" src="/issie/img/issie-chip.svg" width="36" height="30">
+            <strong>Issie</strong>
+        </a>
+    </div>
+    <div class="end">
+        <a href="https://github.com/tomcl/issie/" target="_blank">
+            <iconify-icon icon="uil:github" width="26" height="26"></iconify-icon>
+        </a>
+        <iconify-icon id="search-btn" icon="carbon:search" class="search" width="24" height="24"></iconify-icon>
+        <fsdocs-theme-toggle></fsdocs-theme-toggle>
+    </div>
+</header>
+<aside id="fsdocs-main-menu">
+    <ul class="menu">
+        <li class="nav-header">Links</li>
+        <li class="license-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/blob/master/LICENSE.md">License</a>
+        </li>
+        <li class="release-notes-menu-item builtin-menu-item nav-item"><a class="nav-link"
+                                href="https://github.com/tomcl/issie/releases/">Release
+            Notes</a></li>
+        <li class="repository-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/">Source
+            Repository</a></li>
+        <li class="repository-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/wiki">Developers Wiki
+                </a></li>
+    
+        <li class="nav-header ">
+  Documentation
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/features.html">
+    Features
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/gettingStarted.html">
+    Getting Started
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/userGuide.html">
+    User Tutorial
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/coolFeatures.html">
+    Schematic Editor Features
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/verilogComp.html">
+    Verilog Components
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/verilogGenerate.html">
+    Verilog Output
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/parameterSystem.html">
+    Parameter System
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/reports.html">
+    Technical Reports
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/issiestick.html">
+    ISSIE-Stick FPGA hardware
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/about.html">
+    About Issie
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/contact.html">
+    Contacts
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/Updating the documentation.html">
+    Updating This Documentation
+  </a>
+</li>             
+<li class="nav-header active">
+  Other
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/mutableState.html">
+    Global mutable state: policy and cleanup list
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/BUILD_OPTIMIZATION.html">
+    Build Speed and Fable Caching
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sheetDescriptionDsl.html">
+    Making sheets from a program
+
+  </a>
+</li>             
+<li class="nav-item active">
+  <a class="nav-link" href="/issie/dev/repoReview.html">
+    Review of the documentation and code
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/openIssues.html">
+    Known rough edges
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sidecarInvariants.html">
+    Invariants of the .NET simulator and its protocol
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/ramOverTheWire.html">
+    Reading a RAM from either simulator
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/ramRepresentation.html">
+    How a RAM is represented in the fast simulator
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/inspectingTheCanvas.html">
+    Inspecting the draw block from outside the app
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/verilogTesting.html">
+    Testing the Verilog subsystem
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/stepSimOnDotnet.html">
+    Run the step simulator under .NET
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/wireRouting.html">
+    How a wire gets its shape
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/simulatorStructure.html">
+    How the simulator is put together
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sidecarSimulation.html">
+    Simulation and waveform generation in a .NET sidecar
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/drivingTheApp.html">
+    Driving Issie from outside it
+
+  </a>
+</li>             
+<li class="nav-header ">
+  Blog Updates
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2025-04-09-five-years.html">
+    Five years of Issie
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2026-09-10-Issie-v6-0-9.html">
+    Issie v6.0.x
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2025-04-04-Issie-v5-9-3.html">
+    ISSIE v5.9.3
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2024-09-25-Issie-v5-2-0.html">
+    ISSIE v5.2.0
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-12-25-Issie-v3-0-9.html">
+    ISSIE v3.0.9  - Happy Christmas!
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-09-20-Issie-v3-0-1.html">
+    ISSIE v3.0.1
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-05-04-Issie-v3-0-0.html">
+    ISSIE v3.0.0
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2021-07-04-Issie-v2-1-0.html">
+    ISSIE v2.1.0
+  </a>
+</li>
+        <li class="nav-header">
+  API Reference
+</li>             
+<li class="nav-item">
+  <a class="nav-link" href="/issie/reference/index.html">
+    All Namespaces
+  </a>
+</li>
+    </ul>
+</aside>
+<main>
+    <div id="content">
+        <h1><a name="Review-of-the-documentation-and-code" class="anchor" href="#Review-of-the-documentation-and-code">Review of the documentation and code</a></h1>
+<p>A read of every markdown file in the repository against the code it describes, plus a pass over the
+build scripts, the CI workflows and the test harness. Written 2026-08-09 against <code>1b9a104ec</code>.</p>
+<p>Everything below was checked rather than inferred: file and line references are what was read, and
+the counts come from running the thing. Where a claim in the docs turned out to be right it is not
+listed — this is a defect list, and the state of the documentation is much better than its length
+suggests.</p>
+<p>Everything the review found that was <em>wrong</em> — thirteen priority-1 items, from a <code>clean: true</code> that
+could package an app with no renderer in it down to a misspelling — and every smaller code defect
+alongside them were fixed on 2026-08-09, and have been deleted per the rule below. What remains,
+and what this page is now, is the gaps: work that is absent rather than incorrect.</p>
+<p>Method, so that a re-run is possible: <code>npm run test</code> (396 pass, 54s here) and <code>CI=true npm run test</code>
+(385 pass, 21s here); all relative links in every <code>.md</code> resolved against the filesystem; every
+<code>`path/to/file.ext`</code> in the docs resolved; the Verilog corpus counted; module-level <code>let mutable</code>
+enumerated across <code>src/</code>; the generated site in <code>output/</code> inspected for how each page lands.</p>
+<p>Fix an item and delete it from this page. A review that keeps its history stops being read — the
+same rule <a href="openIssues.html">openIssues.md</a> is kept under.</p>
+<hr />
+<h2><a name="The-remaining-gaps" class="anchor" href="#The-remaining-gaps">The remaining gaps</a></h2>
+<p>Things that are absent rather than wrong.</p>
+<p><strong>1. No test reaches the waveform simulator, the truth-table UI, the Elmish update loop, or wire
+routing beyond the simple cases.</strong> <code>Tests/README.md:150-151</code> states this plainly, which is right,
+but it has stayed stated for a while. Of the four, wire routing is the one with a ready-made route
+in: <code>DrawBlockTests.fs</code> already builds symbols and routes wires under plain .NET, and
+<code>BusWireSeparate.fs:961</code> carries a TODO admitting the separation pass does not check its own result
+("include a comprehensive check for any remaining overlapping wires after this - and fix them"). A
+test that asserts no two wires overlap after separation would be one assertion against the property
+the module exists to provide.</p>
+<p><strong>2. 96 <code>TODO</code>/<code>FIXME</code> comments in <code>src/</code>, tracked nowhere.</strong> <code>openIssues.md</code> is a deliberately
+curated list of rough edges; the TODOs are the untriaged remainder, and several are substantive
+rather than cosmetic — <code>EvalAlgebraic.fs:25</code> ("the isClockedReduction = true code below under
+asyncRAM should be deleted. It is not used"), <code>FastExtract.fs:32</code> ("future steps are not rerun
+(perhaps they should be!)"), <code>CommonTypes.fs:1098</code>. Worth one pass that promotes the real ones into
+<code>openIssues.md</code> and deletes the rest, then a note in <code>AGENTS.md</code> that a new TODO goes in
+<code>openIssues.md</code> instead.</p>
+<p><strong>3. Nothing stops <code>docs/mutableState.md</code>'s audit going stale again.</strong> It was brought back in step
+with the source on 2026-08-09 — four module-level mutables had accumulated that no table listed, one
+of which (<code>Main.fs</code> <code>appStarted</code>) cites that very document as its justification. Bringing it up to
+date fixes today only. <code>Tests/Issie.Tests/SourceHygiene.fs</code> is the precedent for the durable fix: a
+test that enumerates module-level <code>let mutable</code> across <code>src/</code> and fails when one appears that the
+document does not name. The audit is the document's whole value, and a stale audit is worse than
+none, because the next person adds one and assumes the list is complete.</p>
+<p><strong>4. Developer pages have no fsdocs frontmatter, so the published site files them under "Other".</strong>
+<code>docs/BUILD_OPTIMIZATION.md</code>, <code>docs/mutableState.md</code> and all six <code>docs/dev/*.md</code> (this page
+included) start with a heading rather than a <code>---</code> block. Every other page in <code>docs/</code> has <code>title</code>,
+<code>category</code>, <code>categoryindex</code> and <code>index</code>. The generated navigation puts the frontmatter-less pages in
+an unnamed group after the user documentation, in arbitrary order, on the site students read. Give
+them <code>category: Developer</code> and an index; <code>docs/index.md:55</code> already links one of them from the front
+page, so they are meant to be published.</p>
+<p><strong>5. <code>Tests/Issie.Tests/SourceHygiene.fs</code> allowlists by file name, not path.</strong> <code>allowed</code> holds bare
+names (<code>"Main.fs"</code>, <code>"TimeHelpers.fs"</code>, …) and the offender filter compares <code>Path.GetFileName</code>. Any
+future <code>src/**/Main.fs</code> silently inherits permission to print — and the "every allowlisted file
+exists" test that guards against a stale allowlist matches by name too, so it would not notice.
+Compare against the path relative to <code>src/</code>. Separately, <code>console.log</code> is matched only by the
+<em>commented-out</em> pattern; a live <code>JS.console.log</code> in renderer code passes, which is the gap the module
+exists to close.</p>
+<p><strong>6. <code>README.md:174-176</code> lists three pinned tools; <code>dotnet-tools.json</code> pins five.</strong> <code>fsdocs-tool</code>
+and <code>fantomas</code> are missing from the list. <code>fantomas</code> matters because <code>AGENTS.md:60-62</code> tells people
+to run it.</p>
+<p><strong>7. Two sources of truth for coding guidelines.</strong> <code>README.md:196</code> and <code>docs/gettingStarted.md:30-34</code>
+send contributors to the GitHub wiki for coding guidelines and a code overview, as does
+<code>CONTRIBUTING.md</code>. <code>CLAUDE.md</code> and <code>AGENTS.md</code> say they are the guide and are kept current, and
+<code>.github/copilot-instructions.md</code> explicitly warns that overlapping guides drift. The wiki page
+itself is real and substantial (<code>wiki/1---Coding-guidelines-for-ISSIE</code>; the un-numbered URL
+<code>CONTRIBUTING.md</code> used to carry silently landed on the wiki Home instead, and was corrected). So
+this is a structural decision, not a broken link: decide which is authoritative and make the other
+say so.</p>
+<p><strong>8. Test counts and timings are hand-copied into five files.</strong> 396 / 385 / "about a hundred
+seconds" / "~26s" appear in <code>README.md</code>, <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>Tests/README.md</code> and
+<code>CONTRIBUTING.md</code>. The counts are correct today (verified: 396 and 385, both green). The timings are
+machine-dependent — 54s and 21s here — and five places is four too many to keep true. Keep the
+numbers in <code>Tests/README.md</code> and have the others link to it.</p>
+<p><strong>9. Orphan assets.</strong> <code>docs/pdf/marco-poster.pdf</code> and <code>docs/img/homePage/verilogOutput.png</code> are
+referenced by nothing. <code>LICENSE</code> and <code>LICENSE.md</code> are byte-identical duplicates of 35KB
+(<code>README.md:324</code> links the second). All three are one deletion each.</p>
+<hr />
+<h2><a name="What-is-in-good-shape" class="anchor" href="#What-is-in-good-shape">What is in good shape</a></h2>
+<p>So that the list above is read for what it is. <code>docs/dev/simulatorStructure.md</code> and
+<code>docs/dev/verilogTesting.md</code> are unusually good: they name the debt, quantify it, and say what a fix
+would cost. Every relative link in every markdown file resolves. Every code path cited in the docs
+exists. The Verilog corpus figures, the demo count, the test group table in <code>Tests/README.md</code> and
+its per-group breakdown all check out — the group counts sum to exactly 396, and both suite counts
+were confirmed by running them. <code>scripts/clean-dev.js</code>, <code>scripts/app.js</code> and
+<code>scripts/refresh-stale-output.js</code> are careful, and each carries a comment saying which failure it
+exists to prevent. <code>openIssues.md</code>'s entries were spot-checked against the code
+(<code>ParameterAnalysis.fs:566</code>'s <code>Set.minElement</code>, the unvalidated <code>pathJoin [| root; libName |]</code> in
+<code>MiscMenuView.fs:825</code>, <code>FilesIO.modifiedTimeMs</code> having no callers) and every one held.</p>
+<p>The masking invariant the docs make so much of holds where it was checked: <code>EvalCompiled.maskOf</code>
+special-cases width 32, and the ROM tabulation is gated on <code>maxRomTableAddressWidth</code> before
+<code>1 &lt;&lt;&lt; AddressWidth</code> can overflow.</p>
+<hr />
+<h2><a name="Suggested-order" class="anchor" href="#Suggested-order">Suggested order</a></h2>
+<ol>
+<li>
+Items 1-3, the coverage gaps. Each is a small piece of work with a clear finish, and each leaves
+behind a check rather than a paragraph.
+</li>
+<li>Items 4-9, the documentation-structure gaps.</li>
+</ol>
+
+        
+        <!-- Inside the content column rather than a sibling of <main>, so that it
+             needs no change to the page's grid placement. The Imperial credit is
+             worded as the splash screen words it, and is text: the College's logo
+             is not ours to place, and its brand guidelines govern its use. -->
+        <footer class="site-footer">
+            <p><span class="wordmark">ISSIE</span> &mdash; Interactive Schematic Simulator with Integrated Editor.</p>
+            <p>Developed by staff and students of the
+                <a href="https://www.imperial.ac.uk/electrical-engineering">Department of Electrical
+                and Electronic Engineering, Imperial College London</a>.</p>
+            <p><a href="https://github.com/tomcl/issie/">Source on GitHub</a> &middot;
+                <a href="https://github.com/tomcl/issie/blob/master/LICENSE.md">GNU GPL v3 or later</a> &middot;
+                <a href="https://github.com/tomcl/issie/releases/">Releases</a></p>
+        </footer>
+    </div>
+</main>
+<aside id="fsdocs-page-menu">
+    <p id="on-this-page">On this page</p>
+    <ul>
+  <li class="level-1">
+    <a href="#Review-of-the-documentation-and-code">
+      Review of the documentation and code
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#The-remaining-gaps">
+      The remaining gaps
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#What-is-in-good-shape">
+      What is in good shape
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#Suggested-order">
+      Suggested order
+    </a>
+  </li>
+</ul>
+</aside>
+<dialog>
+    <input type="search" placeholder="Search docs" />
+    <div class="results">
+        <ul></ul>
+        <p class="empty">Type something to start searching.</p>
+    </div>
+</dialog>
+<script type="module" src="/issie/content/fsdocs-tips.js"></script>
+<script type="module" src="/issie/content/fsdocs-theme-toggle.js"></script>
+<script type="module" src="/issie/content/fsdocs-details-toggle.js"></script>
+<script type="module" src="/issie/content/fsdocs-theme.js"></script>
+<script type="module" src="/issie/content/fsdocs-search.js"></script>
+
+</body>
+</html>

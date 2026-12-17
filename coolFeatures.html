@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en" data-root="/issie/">
+<head>
+    <meta charset="UTF-8">
+    <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Tom Clarke and the ISSIE contributors, Imperial College London" name="author">
+    <!--
+      Opengraph properties (https://ogp.me/). og:url and og:image have to be
+      absolute - a relative one is ignored, which is why a link to this site used
+      to preview as a blank card. The origin is therefore written out here rather
+      than taken from the site-relative root substitution.
+      The description and og:description tags come from each page's
+      "description:" front matter, by way of the meta-tags substitution below.
+      Do not name a substitution inside a comment: it is replaced there too, and
+      the resulting tags are then inert inside the comment.
+    -->
+    <meta property="og:site_name" content="Issie">
+    <meta property="og:title" content="Schematic Editor Features" />
+    <meta property="og:url" content="https://tomcl.github.io/issie/coolFeatures.html">
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://tomcl.github.io/issie/img/homePage/catalogue.png">
+    <meta property="og:image:alt" content="An ISSIE schematic beside the component Catalogue">
+    <!-- Twitter cards (https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/summary-card-with-large-image) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Schematic Editor Features">
+    <meta name="twitter:image" content="https://tomcl.github.io/issie/img/homePage/catalogue.png">
+    <link rel="canonical" href="https://tomcl.github.io/issie/coolFeatures.html">
+    <meta name="description" content="A reference for every schematic editor operation in ISSIE: placing components, wiring, sheets and hierarchy, simulation, and the keys for each.">
+<meta name="twitter:site" content="A reference for every schematic editor operation in ISSIE: placing components, wiring, sheets and hierarchy, simulation, and the keys for each.">
+<meta name="og:description" content="A reference for every schematic editor operation in ISSIE: placing components, wiring, sheets and hierarchy, simulation, and the keys for each.">
+    <title>Schematic Editor Features | Issie</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="/issie/img/favicon.ico" rel="icon" sizes="32x32" type="image/x-icon"/>
+    <script type="application/javascript" src="/issie/content/fsdocs-theme-set-dark.js"></script>
+    <script type="application/javascript" src="/issie/content/fsdocs-details-set-expanded.js"></script>
+    <link href="/issie/content/fsdocs-default.css" rel="stylesheet" type="text/css"/>
+    <link href="/issie/content/fsdocs-theme.css" rel="stylesheet" type="text/css"/>
+    
+    
+</head>
+<body class="content">
+<header>
+    <div class="start">
+        <div id="menu-toggle">
+            <iconify-icon class="icon closed" height="22" icon="eva:menu-fill" width="22"></iconify-icon>
+            <iconify-icon class="icon open" height="22" icon="mi:close" width="22"></iconify-icon>
+            <input type="checkbox" name="mobile-menu" />
+            <ul class="menu">
+                <li class="nav-header">Links</li>
+                <li class="license-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/blob/master/LICENSE.md">License</a>
+                </li>
+                <li class="release-notes-menu-item builtin-menu-item nav-item"><a class="nav-link"
+                                        href="https://github.com/tomcl/issie/releases/">Release
+                    Notes</a></li>
+                <li class="repository-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/">Source
+                    Repository</a></li>
+                <li class="nav-header active">
+  Documentation
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/features.html">
+    Features
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/gettingStarted.html">
+    Getting Started
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/userGuide.html">
+    User Tutorial
+  </a>
+</li>             
+<li class="nav-item active">
+  <a class="nav-link" href="/issie/coolFeatures.html">
+    Schematic Editor Features
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/verilogComp.html">
+    Verilog Components
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/verilogGenerate.html">
+    Verilog Output
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/parameterSystem.html">
+    Parameter System
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/reports.html">
+    Technical Reports
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/issiestick.html">
+    ISSIE-Stick FPGA hardware
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/about.html">
+    About Issie
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/contact.html">
+    Contacts
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/Updating the documentation.html">
+    Updating This Documentation
+  </a>
+</li>             
+<li class="nav-header ">
+  Other
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/mutableState.html">
+    Global mutable state: policy and cleanup list
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/BUILD_OPTIMIZATION.html">
+    Build Speed and Fable Caching
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sheetDescriptionDsl.html">
+    Making sheets from a program
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/repoReview.html">
+    Review of the documentation and code
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/openIssues.html">
+    Known rough edges
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sidecarInvariants.html">
+    Invariants of the .NET simulator and its protocol
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/ramOverTheWire.html">
+    Reading a RAM from either simulator
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/ramRepresentation.html">
+    How a RAM is represented in the fast simulator
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/inspectingTheCanvas.html">
+    Inspecting the draw block from outside the app
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/verilogTesting.html">
+    Testing the Verilog subsystem
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/stepSimOnDotnet.html">
+    Run the step simulator under .NET
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/wireRouting.html">
+    How a wire gets its shape
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/simulatorStructure.html">
+    How the simulator is put together
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sidecarSimulation.html">
+    Simulation and waveform generation in a .NET sidecar
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/drivingTheApp.html">
+    Driving Issie from outside it
+
+  </a>
+</li>             
+<li class="nav-header ">
+  Blog Updates
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2025-04-09-five-years.html">
+    Five years of Issie
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2026-09-10-Issie-v6-0-9.html">
+    Issie v6.0.x
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2025-04-04-Issie-v5-9-3.html">
+    ISSIE v5.9.3
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2024-09-25-Issie-v5-2-0.html">
+    ISSIE v5.2.0
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-12-25-Issie-v3-0-9.html">
+    ISSIE v3.0.9  - Happy Christmas!
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-09-20-Issie-v3-0-1.html">
+    ISSIE v3.0.1
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-05-04-Issie-v3-0-0.html">
+    ISSIE v3.0.0
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2021-07-04-Issie-v2-1-0.html">
+    ISSIE v2.1.0
+  </a>
+</li>
+                <li class="nav-header">
+  API Reference
+</li>             
+<li class="nav-item">
+  <a class="nav-link" href="/issie/reference/index.html">
+    All Namespaces
+  </a>
+</li>
+            </ul>
+        </div>
+        <a href="/issie/">
+            <!-- The chip mark, matching the application splash screen. Written out rather
+                 than left to the FsDocsLogoSource project property, which fsdocs did not
+                 apply to content pages even once its own log reported the new value. -->
+            <img alt="Issie logo" src="/issie/img/issie-chip.svg" width="36" height="30">
+            <strong>Issie</strong>
+        </a>
+    </div>
+    <div class="end">
+        <a href="https://github.com/tomcl/issie/" target="_blank">
+            <iconify-icon icon="uil:github" width="26" height="26"></iconify-icon>
+        </a>
+        <iconify-icon id="search-btn" icon="carbon:search" class="search" width="24" height="24"></iconify-icon>
+        <fsdocs-theme-toggle></fsdocs-theme-toggle>
+    </div>
+</header>
+<aside id="fsdocs-main-menu">
+    <ul class="menu">
+        <li class="nav-header">Links</li>
+        <li class="license-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/blob/master/LICENSE.md">License</a>
+        </li>
+        <li class="release-notes-menu-item builtin-menu-item nav-item"><a class="nav-link"
+                                href="https://github.com/tomcl/issie/releases/">Release
+            Notes</a></li>
+        <li class="repository-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/">Source
+            Repository</a></li>
+        <li class="repository-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/tomcl/issie/wiki">Developers Wiki
+                </a></li>
+    
+        <li class="nav-header active">
+  Documentation
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/features.html">
+    Features
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/gettingStarted.html">
+    Getting Started
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/userGuide.html">
+    User Tutorial
+  </a>
+</li>             
+<li class="nav-item active">
+  <a class="nav-link" href="/issie/coolFeatures.html">
+    Schematic Editor Features
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/verilogComp.html">
+    Verilog Components
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/verilogGenerate.html">
+    Verilog Output
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/parameterSystem.html">
+    Parameter System
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/reports.html">
+    Technical Reports
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/issiestick.html">
+    ISSIE-Stick FPGA hardware
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/about.html">
+    About Issie
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/contact.html">
+    Contacts
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/Updating the documentation.html">
+    Updating This Documentation
+  </a>
+</li>             
+<li class="nav-header ">
+  Other
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/mutableState.html">
+    Global mutable state: policy and cleanup list
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/BUILD_OPTIMIZATION.html">
+    Build Speed and Fable Caching
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sheetDescriptionDsl.html">
+    Making sheets from a program
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/repoReview.html">
+    Review of the documentation and code
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/openIssues.html">
+    Known rough edges
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sidecarInvariants.html">
+    Invariants of the .NET simulator and its protocol
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/ramOverTheWire.html">
+    Reading a RAM from either simulator
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/ramRepresentation.html">
+    How a RAM is represented in the fast simulator
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/inspectingTheCanvas.html">
+    Inspecting the draw block from outside the app
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/verilogTesting.html">
+    Testing the Verilog subsystem
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/stepSimOnDotnet.html">
+    Run the step simulator under .NET
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/wireRouting.html">
+    How a wire gets its shape
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/simulatorStructure.html">
+    How the simulator is put together
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/sidecarSimulation.html">
+    Simulation and waveform generation in a .NET sidecar
+
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/dev/drivingTheApp.html">
+    Driving Issie from outside it
+
+  </a>
+</li>             
+<li class="nav-header ">
+  Blog Updates
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2025-04-09-five-years.html">
+    Five years of Issie
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2026-09-10-Issie-v6-0-9.html">
+    Issie v6.0.x
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2025-04-04-Issie-v5-9-3.html">
+    ISSIE v5.9.3
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2024-09-25-Issie-v5-2-0.html">
+    ISSIE v5.2.0
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-12-25-Issie-v3-0-9.html">
+    ISSIE v3.0.9  - Happy Christmas!
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-09-20-Issie-v3-0-1.html">
+    ISSIE v3.0.1
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2022-05-04-Issie-v3-0-0.html">
+    ISSIE v3.0.0
+  </a>
+</li>             
+<li class="nav-item ">
+  <a class="nav-link" href="/issie/updates/2021-07-04-Issie-v2-1-0.html">
+    ISSIE v2.1.0
+  </a>
+</li>
+        <li class="nav-header">
+  API Reference
+</li>             
+<li class="nav-item">
+  <a class="nav-link" href="/issie/reference/index.html">
+    All Namespaces
+  </a>
+</li>
+    </ul>
+</aside>
+<main>
+    <div id="content">
+        
+<h1><a name="Summary-of-Schematic-Editor-Operations" class="anchor" href="#Summary-of-Schematic-Editor-Operations">Summary of Schematic Editor Operations</a></h1>
+<p>ISSIE features developed over several years to help you create readable schematics very quickly.</p>
+<blockquote>
+<p>Keys below are given for Windows and Linux. On macOS <code>Ctrl</code> is usually <code>Cmd</code>, and a few chords
+differ. <strong>The authoritative list for your platform is generated from the code</strong>: press <strong>Info</strong>
+→ <em>Keyboard Shortcuts</em>. The same actions are also on the <strong>Edit</strong> and <strong>View</strong> menus, and on the
+right-click menus, each labelled with its key.</p>
+</blockquote>
+<h2><a name="Placing-and-editing-components" class="anchor" href="#Placing-and-editing-components">Placing and editing components</a></h2>
+<table>
+<thead>
+<tr class="header">
+<th align="left"><p>Feature</p></th>
+<th align="left"><p>How</p></th>
+<th align="left"><p>Explanation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><p><strong>Place a component</strong></p></td>
+<td align="left"><p>Click it in the Catalogue, then click the canvas — or <strong>drag it straight from the Catalogue</strong> and drop it where you want it</p></td>
+<td align="left"><p>While you drag, a ghost of the real symbol follows the cursor. A drop onto space already occupied by another symbol is refused rather than overlapping them</p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><strong>Component tooltips</strong></p></td>
+<td align="left"><p>Hover any Catalogue entry, or any field label in <strong>Properties</strong></p></td>
+<td align="left"><p>Every component explains what it is for, and every field explains what it sets, and gives you immediate explanatory error feedback</p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><strong>Find a component</strong></p></td>
+<td align="left"><p>Type in the Catalogue's search box</p></td>
+<td align="left"><p>Matches the explanations as well as the names, so "subtract" finds the N bits XOR. Sections holding a match open themselves</p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><strong>Size-to-fit</strong></p></td>
+<td align="left"><p><code>Ctrl-0</code></p></td>
+<td align="left"><p>Most often used keyboard shortcut: zooms and centres the schematic so it all fits on screen</p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><strong>Zoom the canvas</strong></p></td>
+<td align="left"><p><code>Ctrl</code>+<code>+</code> / <code>Ctrl</code>+<code>-</code>; <code>Ctrl</code>+mouse wheel</p></td>
+<td align="left"><p><code>Ctrl</code> with <code>+</code> <code>-</code> <code>0</code> zooms whatever you are looking at — the schematic, or the waveforms in the wave simulator. Add <code>Alt</code> to zoom the whole application instead</p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><strong>Pan the canvas</strong></p></td>
+<td align="left"><p><code>Space</code>+drag or <code>Shift</code>+drag (or two-finger scroll)</p></td>
+<td align="left"></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><strong>Rotate and flip components</strong></p></td>
+<td align="left"><p><code>Ctrl</code>+<code>Right</code>: rotate clockwise <br> <code>Ctrl</code>+<code>Left</code>: rotate anti-clockwise <br> <code>Ctrl</code>+<code>Up</code>: flip vertically <br> <code>Ctrl</code>+<code>Down</code>: flip horizontally</p></td>
+<td align="left"><p>Also on the Edit menu and on a component's right-click menu</p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><strong>Undo / redo</strong></p></td>
+<td align="left"><p><code>Ctrl-Z</code> / <code>Ctrl-Y</code>, or the on-screen buttons</p></td>
+<td align="left"></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><strong>Copy / paste</strong></p></td>
+<td align="left"><p><code>Ctrl-C</code> / <code>Ctrl-V</code>, or the on-screen buttons</p></td>
+<td align="left"><p>Duplicates keep the label with an incremented number. Works across sheets</p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><strong>Paste as array</strong></p></td>
+<td align="left"><p>on-screen button or <code>Edit</code> menu</p></td>
+<td align="left"><p>Quickly create horizontal or vertical copies of any selected circuitry</p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><strong>Move a component's label</strong></p></td>
+<td align="left"><p>Drag the label; <code>Ctrl-Shift-Right</code> rotates it</p></td>
+<td align="left"></td>
+</tr>
+<tr class="even">
+<td align="left"><p><strong>Change port location on custom components</strong></p></td>
+<td align="left"><p>Use <em>Move ports</em> on the component's right-click menu and drag ports to rearrange</p></td>
+<td align="left"><p>Custom components can have a lot of ports; move them to make a readable symbol</p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><strong>Resize a custom component</strong></p></td>
+<td align="left"><p>Use <em>Resize symbol</em> on its right-click menu and drag a corner, or set <code>Width Scale</code> / <code>Height Scale</code> in Properties</p></td>
+<td align="left"><p>Auto-sizing keeps port legends from overlapping; override it when you want a particular shape</p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><strong>Change anything about a component</strong></p></td>
+<td align="left"><p>Select it and use the <strong>Properties</strong> tab</p></td>
+<td align="left"><p>Labels, bus widths, number of gate inputs, MUX input order, optional adder/counter ports, memory contents, Verilog source</p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><strong>Align / distribute</strong></p></td>
+<td align="left"><p><code>Ctrl-Shift-A</code> / <code>Ctrl-Shift-D</code>; rotate a label with <code>Ctrl-Shift-R</code></p></td>
+<td align="left"><p>Same-type components in the selection are aligned or evenly spaced; other types are left alone</p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><strong>Rotate or scale a block</strong></p></td>
+<td align="left"><p>Drag a selection rectangle, then use the handles on the selection box</p></td>
+<td align="left"><p><code>Shift</code>-click adds or removes one component from the selection</p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><strong>Snapping</strong></p></td>
+<td align="left"><p>Automatic while dragging</p></td>
+<td align="left"><p>A symbol sticks to the edges of other symbols, and to the positions that make its wires straight</p></td>
+</tr>
+</tbody>
+</table>
+
+<h2><a name="Wires-and-connections" class="anchor" href="#Wires-and-connections">Wires and connections</a></h2>
+<table>
+<thead>
+<tr class="header">
+<th align="left"><p>Feature</p></th>
+<th align="left"><p>How</p></th>
+<th align="left"><p>Explanation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><p><strong>Auto-routing with fixed segments</strong></p></td>
+<td align="left"><p>Automatic</p></td>
+<td align="left"><p>Issie will <strong>nearly always</strong> route and separate all schematic connections neatly with no manual routing required. Any wire segment can be manually dragged to a desired position and "fixed", with other segments and wires auto-routed around it</p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><strong>Unfix a wire</strong></p></td>
+<td align="left"><p>Right-click the wire → <em>Unfix Wire</em></p></td>
+<td align="left"><p>Returns a hand-routed wire to auto-routing</p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><strong>Separate manual routing / redraw all</strong></p></td>
+<td align="left"><p>Edit menu</p></td>
+<td align="left"><p>Applies the auto-routing and separation to everything, or keeps manual routing</p></td>
+</tr>
+</tbody>
+</table>
+
+<p>and spreads it out evenly |
+| <strong>Wire type</strong> | <code>View</code> → <code>Wire Type</code> | <code>Jump</code>, <code>Radiussed</code> or <code>Modern</code> wires. Purely a display choice — choose what you prefer |
+| <strong>Wire arrows</strong> | <code>View</code> → <code>Toggle Wire Arrows</code> | Show the direction of signals at wire end-points |
+| <strong>Net labels</strong> | Catalogue → <code>Input / Output</code> → <code>Net Label</code> | Every net label with the same name is one net, joined without wires. Use for long connections and high fan-out. Exactly one label in a same-name set must be driven - all other labels follow it |
+| <strong>Terminate an unused output</strong> | <code>Not Connected</code> component, or a <code>Viewer</code> | Issie will otherwise report the dangling output — and offer to insert the <code>Not Connected</code> for you |</p>
+<h2><a name="Sheets-hierarchy-and-the-project" class="anchor" href="#Sheets-hierarchy-and-the-project">Sheets, hierarchy and the project</a></h2>
+<table>
+<thead>
+<tr class="header">
+<th align="left"><p>Feature</p></th>
+<th align="left"><p>How</p></th>
+<th align="left"><p>Explanation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><p><strong>Custom components</strong></p></td>
+<td align="left"><p>Catalogue → <code>This project</code></p></td>
+<td align="left"><p>Any design sheet can be placed in another sheet, any number of times</p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><strong>Design hierarchy tree</strong></p></td>
+<td align="left"><p>The <strong>Sheet</strong> menu</p></td>
+<td align="left"><p>The whole project drawn as a tree with connector lines, showing which sheet contains which. The same tree appears in the waveform simulator</p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><strong>Sheet right-click menu</strong></p></td>
+<td align="left"><p>Right-click a sheet in that tree</p></td>
+<td align="left"><p><em>Rename</em>, <em>Duplicate</em>, <em>Delete</em>, <em>Save as library component</em>, <em>Write design as Verilog</em> — and <em>Set as top</em> only where two designs share a sheet and disagree about its parameter values, which is the one case where the choice settles anything</p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><strong>Add a description to a sheet</strong></p></td>
+<td align="left"><p>De-select everything, open <strong>Properties</strong>, click <code>Add Description</code></p></td>
+<td align="left"><p>The description appears against the sheet as an &#9432; button, and is shown in Properties wherever the sheet is used as a custom component</p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><strong>Sheet parameters</strong></p></td>
+<td align="left"><p><strong>Properties</strong> with nothing selected → <code>Add Parameter</code></p></td>
+<td align="left"><p>Named integer parameters, used in arithmetic expressions for bus widths and constants. Each instance of the sheet supplies its own values. Memory address and word widths are not yet parameterisable. See <a href="parameterSystem.html">Parameter System</a></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><strong>Component libraries</strong></p></td>
+<td align="left"><p>Catalogue → <code>Library</code></p></td>
+<td align="left"><p>Ready-made parameterised components. Choosing one copies its sheet into your project and asks for its parameter values, so it stays an ordinary editable sheet</p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><strong>Array components</strong></p></td>
+<td align="left"><p>Catalogue → <code>Array components</code></p></td>
+<td align="left"><p><em>Advanced feature</em>. Write a design sheet that is copied as an array component. Special components create carry chains, multiplexed or concatenated outputs, etc. The equivalent of a Verilog for loop.</p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><strong>Export a library</strong></p></td>
+<td align="left"><p>Right-click a library in Catalogue → <code>Library</code></p></td>
+<td align="left"><p>Copies it to a folder you choose, as a subdirectory named after the library — created if it is not there, brought up to date if it is. What lands is the library: a component you have since deleted goes from the copy too</p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><strong>Create or use a library</strong></p></td>
+<td align="left"><p><code>Open project</code>, then the library's folder</p></td>
+<td align="left"><p>A folder of <code>.ldgm</code> components opens as a project, each component a sheet — a multi-sheet component brings all of its sheets — and saving writes back into the library in place. Keep the library you are working on in a folder of your own: the shipped ones, and the store your saved and imported libraries land in, are not edited where they are</p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><strong>Import a sheet</strong></p></td>
+<td align="left"><p><code>Sheet</code> → <code>Import Sheet</code></p></td>
+<td align="left"><p>Copy a sheet, or set of sheets, in from another project</p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><strong>Project browser</strong></p></td>
+<td align="left"><p><code>Project</code> → <code>New project</code> / <code>Open project</code></p></td>
+<td align="left"><p>An in-app file browser: the projects inside a folder are listed and can be opened with the arrow keys and <code>Enter</code></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><strong>Automatic backups</strong></p></td>
+<td align="left"><p>Automatic</p></td>
+<td align="left"><p>Every sheet is continuously snapshotted into a <code>backup/</code> subdirectory of the project</p></td>
+</tr>
+</tbody>
+</table>
+
+<h2><a name="Simulation-appearance-and-help" class="anchor" href="#Simulation-appearance-and-help">Simulation, appearance and help</a></h2>
+<table>
+<thead>
+<tr class="header">
+<th align="left"><p>Feature</p></th>
+<th align="left"><p>How</p></th>
+<th align="left"><p>Explanation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><p><strong>Step simulation</strong></p></td>
+<td align="left"><p><code>Simulations</code> → <code>Step Simulation</code></p></td>
+<td align="left"><p>Set inputs and read outputs immediately. <code>Viewer</code> components expose signals from any subsheet</p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><strong>Truth table for combinational logic</strong></p></td>
+<td align="left"><p><code>Simulations</code> → <code>Truth Table</code></p></td>
+<td align="left"><p>For a full sheet, or for just the components you select. Reduce it with input constraints, hidden columns, redundancy removal, or algebraic inputs</p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><strong>Waveform simulation</strong></p></td>
+<td align="left"><p><code>Simulations</code> → <code>Wave Simulation</code></p></td>
+<td align="left"><p>See <a href="features.html">Features</a> for what it can do</p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><strong>Add waveforms from the schematic</strong></p></td>
+<td align="left"><p>Right-click a component while a wave simulation is running → <em>Add waveforms to viewer</em></p></td>
+<td align="left"></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><strong>Read a value off the schematic</strong></p></td>
+<td align="left"><p>Rest the mouse on a wire while either simulator is running</p></td>
+<td align="left"><p>The value that wire carries appears beside the pointer — at the waveform cursor's cycle, or at the step simulator's current clock tick — in that simulator's radix. Nothing is shown for a wire on a sheet the simulation holds more than one copy of, since there would be no single answer</p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><strong>Themes</strong></p></td>
+<td align="left"><p><code>View</code> → <code>Theme</code></p></td>
+<td align="left"><p><code>Grayscale</code>, <code>Light</code> or <code>Colourful</code></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><strong>Grid</strong></p></td>
+<td align="left"><p><code>View</code> → <code>Toggle grid</code></p></td>
+<td align="left"></td>
+</tr>
+<tr class="even">
+<td align="left"><p><strong>Right-click context menus</strong></p></td>
+<td align="left"><p>Right-click a component, a custom component, a wire, the canvas, a sheet in the tree, or the project path</p></td>
+<td align="left"><p>Each offers exactly the actions that apply there, labelled with their shortcuts</p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><strong>Keyboard shortcuts</strong></p></td>
+<td align="left"><p><strong>Info</strong> → <em>Keyboard Shortcuts</em></p></td>
+<td align="left"><p>Generated from the same table the app dispatches keys with, for your platform, so it is always correct</p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><strong>Errors</strong></p></td>
+<td align="left"><p>Automatic</p></td>
+<td align="left"><p>Every error names what is wrong and how to correct it, highlights the components and connections responsible on the canvas, and where the fix is unambiguous offers a button that applies it and restarts the simulation</p></td>
+</tr>
+</tbody>
+</table>
+
+<h2><a name="Why-the-wire-display-types-look-different" class="anchor" href="#Why-the-wire-display-types-look-different">Why the wire display types look different</a></h2>
+<p>Wires can be drawn as <strong>radial</strong>, <strong>modern</strong> or old-style <strong>jump</strong>; switching between them at any
+time changes nothing about the design. Radial is usually the most readable: a bend is drawn as a
+small quadrant, which distinguishes a wire <em>crossing</em> another from a wire <em>joining</em> it, so
+connectivity can be followed by eye. A bend is squared off only where the straight run beside it is
+too short to fit the radius.</p>
+<p>How wires are routed and then separated across the sheet — and why a segment has a signed length
+and no position — is described in
+<a href="dev/wireRouting.html">How a wire gets its shape</a>.</p>
+<h2><a name="Why-symbols-are-the-size-they-are" class="anchor" href="#Why-symbols-are-the-size-they-are">Why symbols are the size they are</a></h2>
+<p>A custom component is sized from its ports: its height comes from whichever of the left and right
+edges carries more ports, and its width from the longest port labels on the top and bottom edges
+together with the component's own label. Ports on one edge are always equally spaced. This is what
+keeps port legends from overlapping as you move ports between edges. Use <em>Resize symbol</em> on the
+right-click menu, or the <code>Width Scale</code> and <code>Height Scale</code> fields in Properties, to override it.</p>
+
+        
+        <!-- Inside the content column rather than a sibling of <main>, so that it
+             needs no change to the page's grid placement. The Imperial credit is
+             worded as the splash screen words it, and is text: the College's logo
+             is not ours to place, and its brand guidelines govern its use. -->
+        <footer class="site-footer">
+            <p><span class="wordmark">ISSIE</span> &mdash; Interactive Schematic Simulator with Integrated Editor.</p>
+            <p>Developed by staff and students of the
+                <a href="https://www.imperial.ac.uk/electrical-engineering">Department of Electrical
+                and Electronic Engineering, Imperial College London</a>.</p>
+            <p><a href="https://github.com/tomcl/issie/">Source on GitHub</a> &middot;
+                <a href="https://github.com/tomcl/issie/blob/master/LICENSE.md">GNU GPL v3 or later</a> &middot;
+                <a href="https://github.com/tomcl/issie/releases/">Releases</a></p>
+        </footer>
+    </div>
+</main>
+<aside id="fsdocs-page-menu">
+    <p id="on-this-page">On this page</p>
+    <ul>
+  <li class="level-1">
+    <a href="#Summary-of-Schematic-Editor-Operations">
+      Summary of Schematic Editor Operations
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#Placing-and-editing-components">
+      Placing and editing components
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#Wires-and-connections">
+      Wires and connections
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#Sheets-hierarchy-and-the-project">
+      Sheets, hierarchy and the project
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#Simulation-appearance-and-help">
+      Simulation, appearance and help
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#Why-the-wire-display-types-look-different">
+      Why the wire display types look different
+    </a>
+  </li>
+  <li class="level-2">
+    <a href="#Why-symbols-are-the-size-they-are">
+      Why symbols are the size they are
+    </a>
+  </li>
+</ul>
+</aside>
+<dialog>
+    <input type="search" placeholder="Search docs" />
+    <div class="results">
+        <ul></ul>
+        <p class="empty">Type something to start searching.</p>
+    </div>
+</dialog>
+<script type="module" src="/issie/content/fsdocs-tips.js"></script>
+<script type="module" src="/issie/content/fsdocs-theme-toggle.js"></script>
+<script type="module" src="/issie/content/fsdocs-details-toggle.js"></script>
+<script type="module" src="/issie/content/fsdocs-theme.js"></script>
+<script type="module" src="/issie/content/fsdocs-search.js"></script>
+
+</body>
+</html>
